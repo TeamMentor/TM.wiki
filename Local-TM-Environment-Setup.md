@@ -60,7 +60,8 @@ $ cd code/TM_Flare
 
 - To view the status of all submodules, including the relative path where they can be located, use the "git submodule status --recursive" command:
 ```
-$ git submodule status
+~/GitRepo/WebstormProjects/tekgirl77/TM/code 
+$ git submodule status --recursive
  00be9cd41f5d101f0d9b57828e829b5e505022e4 ../build/TM_4_0_JSON_Data (heads/master)
  b5eaf460284771ebff43b932f3f34eb20824e053 TM_Flare (heads/Dev)
  ba706ca08deb96c09e2a8ed2f71a858e6ddddb30 TM_GraphDB (4.0.1-4-gba706ca)
