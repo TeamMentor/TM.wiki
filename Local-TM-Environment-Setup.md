@@ -126,7 +126,7 @@ Changes not staged for commit:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
-- Use the various "git diff" commands to view a summary of all changes, either from within the submodule or the main repo:
+- Use the various "git diff" commands to view and compare a summary of all changes, either from within the submodule or the main repo:
 ```
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git diff
@@ -232,4 +232,5 @@ nothing to commit, working directory clean
 ```
 
 ### Keep your local repository and submodules up-to-date
-- From the main TM repo, each day do a "git pull" to make sure 
+- From the main TM repo, each day do a "git pull" to fetch and automatically merge any changes into your working directory or simply do a "git fetch" to examine the changes before deciding whether to merge:
+
