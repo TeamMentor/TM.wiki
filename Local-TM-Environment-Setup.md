@@ -1,10 +1,9 @@
 # Local TM Environment Setup
 
-### Fork this repository 
+### Fork this repository from Github 
 - https://github.com/TeamMentor/TM
 
 ### Clone fork to your local environment
-- git clone [fork] 
 ```
 $ git clone git@github.com:tekgirl77/TM.git 
 Cloning into 'TM'... 
@@ -109,7 +108,7 @@ $ git branch
  
 ### Push your changes
 
-- Now you have added, removed or modified some content in a submodule:
+- Now that you have modified some content in a submodule, you can review and commit your changes:
 ```
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ vim README.md 
@@ -126,6 +125,41 @@ Changes not staged for commit:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
+
+- Use the various "git diff" commands to view a summary of all changes, either from within the submodule or the main repo:
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ git diff
+diff --git a/README.md b/README.md
+index eb5760f..0bfa785 100644
+--- a/README.md
++++ b/README.md
+@@ -1,2 +1,3 @@
+ # TM_4_Flare
+ Repo to hold TM 4.x Flare files
++
+```
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ cd ..
+```
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code 
+$ git diff
+diff --git a/code/TM_Flare b/code/TM_Flare
+--- a/code/TM_Flare
++++ b/code/TM_Flare
+@@ -1 +1 @@
+-Subproject commit b5eaf460284771ebff43b932f3f34eb20824e053
++Subproject commit b5eaf460284771ebff43b932f3f34eb20824e053-dirty
+```
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code 
+$ git diff --submodule
+Submodule code/TM_Flare contains modified content
+```
+
+- Commit your changes once you have reviewed and are satisfied with them:
 ```
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git commit -am "Testing git workflow with submodules"
@@ -176,6 +210,14 @@ Changes not staged for commit:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
+- Running the "git diff --submodules" command will now display your new commit and the associated comment:
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code 
+$ git diff --submodule
+Submodule code/TM_Flare b5eaf46..05f8773:
+  > Testing github workflow
+```
+
 - Since the submodules are only pointers to other repositories, updating your submodules will synch them back up with your main repo:
 ```
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code
@@ -188,3 +230,6 @@ $ git status
 On branch Salle_Dev
 nothing to commit, working directory clean
 ```
+
+### Keep your local repository and submodules up-to-date
+- From the main TM repo, each day do a "git pull" to make sure 
