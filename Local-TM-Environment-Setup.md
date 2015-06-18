@@ -1,0 +1,105 @@
+# Local TM Environment Setup
+
+### Fork this repository 
+- https://github.com/TeamMentor/TM
+
+### Clone fork to your local environment
+- git clone [fork] 
+```
+$ git clone git@github.com:tekgirl77/TM.git 
+Cloning into 'TM'... 
+remote: Counting objects: 162, done. 
+remote: Compressing objects: 100% (3/3), done. 
+remote: Total 162 (delta 0), reused 0 (delta 0), pack-reused 158 
+Receiving objects: 100% (162/162), 17.31 KiB | 0 bytes/s, done. 
+Resolving deltas: 100% (74/74), done. 
+Checking connectivity... done. 
+```
+
+### Navigate into the new /TM directory and run the setup scripts
+```
+$ cd TM
+$ bin/npm_install.sh 
+Submodule 'TM_4_0_JSON_Data' (git@github.com:TeamMentor/TM_4_0_JSON_Data.git) registered for path 'build/TM_4_0_JSON_Data'
+Submodule 'code/TM_4_Flare' (git@github.com:TeamMentor/TM_Flare.git) registered for path 'code/TM_Flare'
+Submodule 'TM_4_0_GraphDB' (git@github.com:TeamMentor/TM_GraphDB.git) registered for path 'code/TM_GraphDB'
+Submodule 'code/TM_4_Jade' (git@github.com:TeamMentor/TM_Jade.git) registered for path 'code/TM_Jade'
+Submodule 'code/TM_Shared' (git@github.com:TeamMentor/TM_Shared.git) registered for path 'code/TM_Shared'
+Submodule 'code/TM_4_Static' (git@github.com:TeamMentor/TM_Static.git) registered for path 'code/TM_Static'
+Submodule 'code/TM_Website' (git@github.com:TeamMentor/TM_Website.git) registered for path 'code/TM_Website'
+Submodule 'config/SiteData_TM_4' (git@github.com:TMClients/SiteData_TM.git) registered for path 'config/SiteData_TM'
+Submodule 'Lib_Docs-json' (git@github.com:TMContent/Lib_Docs-json.git) registered for path 'data/Lib_Docs-json'
+Submodule 'Lib_UNO' (git@github.com:TMContent/Lib_UNO.git) registered for path 'data/Lib_UNO'
+Submodule 'Lib_UNO-json' (git@github.com:TMContent/Lib_UNO-json.git) registered for path 'data/Lib_UNO-json'
+Submodule 'TM_QA' (git@github.com:TeamMentor/TM_QA.git) registered for path 'qa/TM_QA'
+Cloning into 'build/TM_4_0_JSON_Data'...
+remote: Counting objects: 210, done.
+remote: Total 210 (delta 0), reused 0 (delta 0), pack-reused 210
+Receiving objects: 100% (210/210), 33.43 KiB | 2.00 KiB/s, done.
+Resolving deltas: 100% (107/107), done.
+Checking connectivity... done.
+Submodule path 'build/TM_4_0_JSON_Data': checked out '8da9592ead888edd53fb4032a5dd7bb8c9e59436'
+Cloning into 'code/TM_Flare'...
+remote: Counting objects: 64, done.
+remote: Total 64 (delta 0), reused 0 (delta 0), pack-reused 64
+Receiving objects: 100% (64/64), 13.14 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (31/31), done.
+Checking connectivity... done.
+Submodule path 'code/TM_Flare': checked out '6c6bdc6c9f93baf0a93114021303e96897a7031f'
+...
+```
+
+### Create your branch
+
+- Navigate to the submodule you would like to work on 
+```$ cd code/TM_Flare```
+
+- To view the status of all submodules, including the relative path where they can be located, use the "git submodule status --recursive" command:
+```
+$ git submodule status
+ 00be9cd41f5d101f0d9b57828e829b5e505022e4 ../build/TM_4_0_JSON_Data (heads/master)
+ b5eaf460284771ebff43b932f3f34eb20824e053 TM_Flare (heads/Dev)
+ ba706ca08deb96c09e2a8ed2f71a858e6ddddb30 TM_GraphDB (4.0.1-4-gba706ca)
+ 5f11fac01ef4b011bf45211d1a73866e6e809fd3 TM_Jade (heads/Dev)
+ eb5d7e361ac72cdaee514c3e49922e9d29a1b13d TM_Shared (heads/master)
+ 7baed52cbbec13aa203c7cc993c91ffc23092a57 TM_Static (heads/master)
+ 1e3032d1d4bfb93f23a7ddae5052312a88508690 TM_Website (CR.Beta.11)
+ be6b8dc7910b03b0633ff5f58c11f7e6009e3787 ../config/SiteData_TM (heads/master)
+ 5286dbd12f0e6118db3946980d2fae8056343b56 ../data/Lib_Docs-json (heads/master)
+ 62511d89212260ae02ee183ff22b1dfc15ec8756 ../data/Lib_UNO (heads/master)
+ c10d4b6bc634f151820e2264ca98eee46b57fa28 ../data/Lib_UNO-json (heads/master)
+ f419718b9822a7d09d099f8f0c2595f1598cefab ../qa/TM_QA (4.0.1-6-gf419718)
+```
+
+- Checkout the Dev branch if there is one - you can see all local and remote branches by using the -a switch:
+```
+$ git branch -a
+* Dev
+  master
+  remotes/origin/Dev
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/master
+```
+
+- Next create your own Dev_[Name] branch:
+```
+$ git checkout -b Dev_Salle
+Switched to a new branch 'Dev_Salle'
+```
+
+- And finally create your Issue_[nn] branch:
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ git checkout -b Issue_99_some_issue_description
+Switched to a new branch 'Issue_99_some_issue_description'
+____________________    | Retina-2014 (Salle) |    ____________________ 
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ git branch
+  Dev
+  Dev_Salle
+* Issue_99_some_issue_description
+  master
+```
+ 
+
+ 
