@@ -51,7 +51,7 @@ Submodule path 'code/TM_Flare': checked out '6c6bdc6c9f93baf0a93114021303e96897a
 
 ### Create your branch
 
-- Navigate to the submodule you would like to work on 
+- Navigate to the main repo or submodule you would like to work on: 
 ```$ cd code/TM_Flare```
 
 - To view the status of all submodules, including the relative path where they can be located, use the "git submodule status --recursive" command:
@@ -71,7 +71,7 @@ $ git submodule status
  f419718b9822a7d09d099f8f0c2595f1598cefab ../qa/TM_QA (4.0.1-6-gf419718)
 ```
 
-- Checkout the Dev branch if there is one - you can see all local and remote branches by using the -a switch:
+- Checkout the Dev branch if there is one - you can see all local and remote branches on the main repo or any submodule by using the -a switch:
 ```
 $ git branch -a
 * Dev
@@ -92,7 +92,8 @@ Switched to a new branch 'Dev_Salle'
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git checkout -b Issue_99_some_issue_description
 Switched to a new branch 'Issue_99_some_issue_description'
-____________________    | Retina-2014 (Salle) |    ____________________ 
+```
+```
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git branch
   Dev
@@ -101,5 +102,84 @@ $ git branch
   master
 ```
  
+### Push your changes
 
+- Now you have added, removed or modified some content in a submodule:
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ vim README.md 
+```
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ git status
+On branch Issue_99_some_description_here
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ git commit -am "Testing git workflow with submodules"
+[Issue_99_some_description_here 399e574] Testing git workflow with submodules
+ 1 file changed, 1 insertion(+)
+```
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ git status
+On branch Issue_99_some_description_here
+nothing to commit, working directory clean
+```
  
+- Once committed, push your changes as normal.  You can verify your origin and upstream repositories using the -v switch:
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ git remote -v
+origin	git@github.com:TeamMentor/TM_Flare.git (fetch)
+origin	git@github.com:TeamMentor/TM_Flare.git (push)
+```
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ git push origin Issue_99_some_description_here:Issue_99_some_description_here
+Counting objects: 3, done.
+Delta compression using up to 8 threads.
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 328 bytes | 0 bytes/s, done.
+Total 3 (delta 1), reused 0 (delta 0)
+To git@github.com:TeamMentor/TM_Flare.git
+ * [new branch]      Issue_99_some_description_here -> Issue_99_some_description_here
+```
+
+- If you change directories from the submodule back up into the main repo, you will notice the main TM repo sees the submodule has been modified:
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ cd ..
+```
+``` 
+~/GitRepo/WebstormProjects/tekgirl77/TM/code 
+$ git status
+On branch Issue_100_some_description_here
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+	modified:   TM_Flare (new commits)
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+- Since the submodules are only pointers to other repositories, updating your submodules will synch them back up with your main repo:
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code
+$ git submodule update
+Submodule path 'TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
+```
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code 
+$ git status
+On branch Salle_Dev
+nothing to commit, working directory clean
+```
