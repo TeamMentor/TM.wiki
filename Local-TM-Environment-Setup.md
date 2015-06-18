@@ -232,5 +232,26 @@ nothing to commit, working directory clean
 ```
 
 ### Keep your local repository and submodules up-to-date
-- From the main TM repo, each day do a "git pull" to fetch and automatically merge any changes into your working directory or simply do a "git fetch" to examine the changes before deciding whether to merge:
+- From the main TM repo, each day do a "git pull" to fetch and automatically merge any changes into your working directory.
 
+- To see what branches are tracking which remote branches, you can use the "git remote show origin" command:
+```
+$ git remote show origin
+* remote origin
+  Fetch URL: git@github.com:TeamMentor/TM.git
+  Push  URL: git@github.com:TeamMentor/TM.git
+  HEAD branch: master
+  Remote branches:
+    CR.Beta.11                tracked
+    Dev                       tracked
+    Issue_618_Flare_Wired     tracked
+    Issue_859_Config_Refactor tracked
+    master                    tracked
+  Local branches configured for 'git pull':
+    Dev    merges with remote Dev
+    master merges with remote master
+  Local refs configured for 'git push':
+    Dev    pushes to Dev    (up to date)
+    master pushes to master (up to date)
+```
+- Or simply do a "git fetch" to examine the changes before deciding whether to merge:
