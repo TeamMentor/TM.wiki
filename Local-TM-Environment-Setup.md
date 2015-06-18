@@ -4,7 +4,7 @@
 - https://github.com/TeamMentor/TM
 
 ### Clone fork to your local environment
-```
+```bash
 $ git clone git@github.com:tekgirl77/TM.git 
 Cloning into 'TM'... 
 remote: Counting objects: 162, done. 
@@ -16,11 +16,11 @@ Checking connectivity... done.
 ```
 
 ### Navigate into the new /TM directory and run the setup scripts
-```
+```bash
 $ cd TM
 ```
 - The npm_install.sh script will initialize and fetch all submodule repos:  
-```
+```bash
 $ bin/npm_install.sh 
 Submodule 'TM_4_0_JSON_Data' (git@github.com:TeamMentor/TM_4_0_JSON_Data.git) registered for path 'build/TM_4_0_JSON_Data'
 Submodule 'code/TM_4_Flare' (git@github.com:TeamMentor/TM_Flare.git) registered for path 'code/TM_Flare'
@@ -54,12 +54,12 @@ Submodule path 'code/TM_Flare': checked out '6c6bdc6c9f93baf0a93114021303e96897a
 ### Create your branch
 
 - Navigate to the main repo or submodule you would like to work on: 
-```
+```bash
 $ cd code/TM_Flare
 ```
 
 - To view the status of all submodules, including the relative path where they can be located, use the "git submodule status --recursive" command:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
 $ git submodule status --recursive
  00be9cd41f5d101f0d9b57828e829b5e505022e4 ../build/TM_4_0_JSON_Data (heads/master)
@@ -77,7 +77,7 @@ $ git submodule status --recursive
 ```
 
 - Checkout the Dev branch if there is one - you can see all local and remote branches on the main repo or any submodule by using the -a switch, and to show what commit they are at, add the -v switch:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git branch -av
 * Dev                                           b5eaf46 working on navigate for editor interface #817
@@ -89,18 +89,18 @@ $ git branch -av
 ```
 
 - Next create your own Dev_[Name] branch:
-```
+```bash
 $ git checkout -b Dev_Salle
 Switched to a new branch 'Dev_Salle'
 ```
 
 - And finally create your Issue_[nn] branch:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git checkout -b Issue_99_some_issue_description
 Switched to a new branch 'Issue_99_some_issue_description'
 ```
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git branch
   Dev
@@ -112,11 +112,11 @@ $ git branch
 ### Push your changes
 
 - Now that you have modified some content in a submodule, you can review and commit your changes:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ vim README.md 
 ```
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git status
 On branch Issue_99_some_description_here
