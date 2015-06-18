@@ -55,7 +55,9 @@ Submodule path 'code/TM_Flare': checked out '6c6bdc6c9f93baf0a93114021303e96897a
 ### Create your branch
 
 - Navigate to the main repo or submodule you would like to work on: 
-```$ cd code/TM_Flare```
+```
+$ cd code/TM_Flare
+```
 
 - To view the status of all submodules, including the relative path where they can be located, use the "git submodule status --recursive" command:
 ```
