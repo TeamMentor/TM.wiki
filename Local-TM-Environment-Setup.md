@@ -19,6 +19,9 @@ Checking connectivity... done.
 ### Navigate into the new /TM directory and run the setup scripts
 ```
 $ cd TM
+```
+- The npm_install.sh script will initialize and fetch all submodule repos:  
+```
 $ bin/npm_install.sh 
 Submodule 'TM_4_0_JSON_Data' (git@github.com:TeamMentor/TM_4_0_JSON_Data.git) registered for path 'build/TM_4_0_JSON_Data'
 Submodule 'code/TM_4_Flare' (git@github.com:TeamMentor/TM_Flare.git) registered for path 'code/TM_Flare'
