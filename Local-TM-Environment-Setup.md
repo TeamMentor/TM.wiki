@@ -79,8 +79,7 @@ $ git submodule status
 ```
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git branch -av
-  Dev                                           b5eaf46 working on navigate for editor interface #817
-* Dev_Salle                                     b5eaf46 working on navigate for editor interface #817
+* Dev                                           b5eaf46 working on navigate for editor interface #817
   master                                        6c6bdc6 updated links to remove '/static'
   remotes/origin/Dev                            b5eaf46 working on navigate for editor interface #817
   remotes/origin/HEAD                           -> origin/master
