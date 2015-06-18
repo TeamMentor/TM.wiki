@@ -75,14 +75,17 @@ $ git submodule status
  f419718b9822a7d09d099f8f0c2595f1598cefab ../qa/TM_QA (4.0.1-6-gf419718)
 ```
 
-- Checkout the Dev branch if there is one - you can see all local and remote branches on the main repo or any submodule by using the -a switch:
+- Checkout the Dev branch if there is one - you can see all local and remote branches on the main repo or any submodule by using the -a switch, and to show what commit they are at, add the -v switch:
 ```
-$ git branch -a
-* Dev
-  master
-  remotes/origin/Dev
-  remotes/origin/HEAD -> origin/master
-  remotes/origin/master
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ git branch -av
+  Dev                                           b5eaf46 working on navigate for editor interface #817
+* Dev_Salle                                     b5eaf46 working on navigate for editor interface #817
+  master                                        6c6bdc6 updated links to remove '/static'
+  remotes/origin/Dev                            b5eaf46 working on navigate for editor interface #817
+  remotes/origin/HEAD                           -> origin/master
+  remotes/origin/Issue_99_some_description_here 05f8773 Testing github workflow
+  remotes/origin/master                         6c6bdc6 updated links to remove '/static'
 ```
 
 - Next create your own Dev_[Name] branch:
