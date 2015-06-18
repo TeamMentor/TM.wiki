@@ -232,7 +232,7 @@ nothing to commit, working directory clean
 ```
 
 ### Keep your local repository and submodules up-to-date
-- From the main TM repo, each day do a "git pull" to fetch and automatically merge any changes into your working directory.
+- From the main /TM repo, each day do a "git pull" to **fetch and automatically merge** any changes into your working directory.
 
 - To see what branches are tracking which remote branches, you can use the "git remote show origin" command:
 ```
