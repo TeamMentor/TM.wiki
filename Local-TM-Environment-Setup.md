@@ -241,7 +241,7 @@ From github.com:TeamMentor/TM
 Already up-to-date.
 ```
 
-- To see what branches are tracking which remote branches, you can use the "git remote show origin" command:
+- To see which branches are tracking which remote branches, you can use the "git remote show origin" command:
 ```
 $ git remote show origin
 * remote origin
