@@ -242,8 +242,18 @@ From github.com:TeamMentor/TM
  * branch            Dev        -> FETCH_HEAD
 Already up-to-date.
 ```
+- Next, merge any changes from Dev into your Dev_[name] branch:
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code 
+$ git checkout Dev_Salle
+```
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code 
+$ git merge Dev
+Already up-to-date.
+```
 
-- To see which branches are tracking which remote branches, you can use the "git remote show origin" command:
+- To verify which branches are tracking to which remote branches, you can use the "git remote show origin" command:
 ```
 $ git remote show origin
 * remote origin
@@ -264,3 +274,9 @@ $ git remote show origin
     master pushes to master (up to date)
 ```
 - Or simply do a "git fetch" to examine the changes before deciding whether to merge:
+```
+~/GitRepo/WebstormProjects/tekgirl77/TM/code
+$ git fetch origin Dev
+From github.com:TeamMentor/TM
+ * branch            Dev        -> FETCH_HEAD
+```
