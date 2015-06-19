@@ -130,7 +130,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
 - Use the various "git diff" commands to view and compare a summary of all changes, either from within the submodule or the main repo:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git diff
 diff --git a/README.md b/README.md
@@ -142,11 +142,11 @@ index eb5760f..0bfa785 100644
  Repo to hold TM 4.x Flare files
 +
 ```
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ cd ..
 ```
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
 $ git diff
 diff --git a/code/TM_Flare b/code/TM_Flare
@@ -156,20 +156,20 @@ diff --git a/code/TM_Flare b/code/TM_Flare
 -Subproject commit b5eaf460284771ebff43b932f3f34eb20824e053
 +Subproject commit b5eaf460284771ebff43b932f3f34eb20824e053-dirty
 ```
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
 $ git diff --submodule
 Submodule code/TM_Flare contains modified content
 ```
 
 - Commit your changes once you have reviewed and are satisfied with them:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git commit -am "Testing git workflow with submodules"
 [Issue_99_some_description_here 399e574] Testing git workflow with submodules
  1 file changed, 1 insertion(+)
 ```
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git status
 On branch Issue_99_some_description_here
@@ -177,13 +177,13 @@ nothing to commit, working directory clean
 ```
  
 - Once committed, push your changes as normal.  You can verify your origin and upstream repositories using the -v switch:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git remote -v
 origin	git@github.com:TeamMentor/TM_Flare.git (fetch)
 origin	git@github.com:TeamMentor/TM_Flare.git (push)
 ```
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git push origin Issue_99_some_description_here:Issue_99_some_description_here
 Counting objects: 3, done.
@@ -196,11 +196,11 @@ To git@github.com:TeamMentor/TM_Flare.git
 ```
 
 - If you change directories from the submodule back up into the main repo, you will notice the main TM repo sees the submodule has been modified:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ cd ..
 ```
-``` 
+```bash 
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
 $ git status
 On branch Issue_100_some_description_here
@@ -214,7 +214,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
 - Running the "git diff --submodules" command will now display your new commit and the associated comment:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
 $ git diff --submodule
 Submodule code/TM_Flare b5eaf46..05f8773:
@@ -222,12 +222,12 @@ Submodule code/TM_Flare b5eaf46..05f8773:
 ```
 
 - Since the submodules are only pointers to other repositories, updating your submodules will synch them back up with your main repo:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code
 $ git submodule update
 Submodule path 'TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
 ```
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
 $ git status
 On branch Salle_Dev
@@ -236,7 +236,7 @@ nothing to commit, working directory clean
 
 ### Keep your local repository and submodules up-to-date
 - From the main /TM repo, each day do a "git pull" to **fetch and automatically merge** any changes into your working directory:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM 
 $ git pull origin Dev
 From github.com:TeamMentor/TM
@@ -244,18 +244,18 @@ From github.com:TeamMentor/TM
 Already up-to-date.
 ```
 - Next, merge any changes from Dev into your Dev_[name] branch:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
 $ git checkout Dev_Salle
 ```
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
 $ git merge Dev
 Already up-to-date.
 ```
 
 - To verify which branches are tracking to which remote branches, you can use the "git remote show origin" command:
-```
+```bash
 $ git remote show origin
 * remote origin
   Fetch URL: git@github.com:TeamMentor/TM.git
@@ -275,7 +275,7 @@ $ git remote show origin
     master pushes to master (up to date)
 ```
 - Or simply do a "git fetch" to examine the changes before deciding whether to merge:
-```
+```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code
 $ git fetch origin Dev
 From github.com:TeamMentor/TM
