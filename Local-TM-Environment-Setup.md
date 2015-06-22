@@ -37,7 +37,7 @@ Checking connectivity... done.
     $ cd TM
     ```
 
-- The npm_install.sh script will initialize and fetch all submodule repos, as well as run node package manager (npm) install on them to ensure all dependencies are installed and registered with node.  
+- The *npm_install.sh* script will initialize and fetch all submodule repos, as well as run node package manager (npm) install on them to ensure all dependencies are installed and registered with node.  
 
     ```bash
     $ cat npm_install.sh 
@@ -62,7 +62,7 @@ Checking connectivity... done.
     npm_Install TM_4_0_JSON_Data
     ```
 
-  - Here is a snippet of the typical stdout when running the npm_install.sh script:
+  - Here is a snippet of the typical stdout when running the *npm_install.sh* script:
 
         ```bash
         $ bin/npm_install.sh 
@@ -127,7 +127,7 @@ Checking connectivity... done.
 
   - You can see the submodules need to be updated to be in synch with the **Dev** branch that we are now on.  You can read a bit more detail on this in the section below, entitled [Keep your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date)
 
-  - For now, we will simply run the "git submodule update" command to synch them up:
+  - For now, we will simply run the *git submodule update* command to synch them up:
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -162,7 +162,7 @@ Checking connectivity... done.
         Switched to a new branch 'Issue_100_some_description_here'
         ```
 
-        - The "git branch" command now shows all of our branches we have either cloned or created locally so far:
+        - The *git branch* command now shows all of our branches we have either cloned or created locally so far:
             ```
             ~/GitRepo/WebstormProjects/tekgirl77/TM 
             $ git branch
@@ -195,7 +195,7 @@ Checking connectivity... done.
 
 ### Create your development branches in a submodule 
 
-- To view the relative path to all submodules including their current status, from our main /TM repo use the "git submodule status --recursive" command:
+- To view the relative path to all submodules including their current status, from our main /TM repo use the *git submodule status --recursive* command:
 
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
@@ -220,7 +220,7 @@ Checking connectivity... done.
     $ cd code/TM_Flare
     ```
 
-- Checkout the **Dev** branch, if one exists, in the remote project repository. Remember, since this is the **first** checkout of a remote branch, we will use the *--track* parameter to make sure our new local **Dev** branch is tracking to it's remote counterpart::
+- Checkout the **Dev** branch, if one exists, in the remote project repository. Remember, since this is the **first** checkout of a remote branch, we will use the *--track* parameter to make sure our new local **Dev** branch is tracking to it's remote counterpart:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
@@ -241,7 +241,7 @@ Checking connectivity... done.
           remotes/origin/Issue_99_some_description_here 05f8773 Testing github workflow
           remotes/origin/master                         6c6bdc6 updated links to remove '/static'
         ```
-  - To verify which branches are tracking to which remote branches, you can use the "git remote show origin" command:
+  - To verify which branches are tracking to which remote branches, you can use the *git remote show origin* command:
     
     ```bash
     $ git remote show origin
@@ -292,7 +292,7 @@ Checking connectivity... done.
 
 - Now that you have modified some content in a submodule, you can review and commit your changes.
 
-  - For the purposes of our example, we have simply added a line to the README.md file using VI:
+  - For the purposes of our example, we have simply added a line to the *README.md* file using VI:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
@@ -353,7 +353,7 @@ Checking connectivity... done.
         Submodule code/TM_Flare contains modified content
         ```
 
-- Let's navigate back into the submodule directory and commit any changes once you have reviewed and are satisfied with them:
+- Once you have reviewed and are satisfied with your changes, let's navigate back into the submodule directory and commit them:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code
@@ -374,7 +374,7 @@ Checking connectivity... done.
     nothing to commit, working directory clean
     ```
  
-- Once committed, push your changes as normal.  You can verify configured origin and upstream repositories using the -v switch:
+- Once committed, push your changes as normal.  You can verify configured origin and upstream repositories using the *-v* switch:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
