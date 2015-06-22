@@ -97,7 +97,7 @@ Checking connectivity... done.
 
 ### Create your development branches in the main TM repo
 
-- First, let's checkout the **Dev** branch within our main TM repo.  We are going to use the --track parameter upon our **first** checkout of this branch, to make sure our new local **Dev** branch is tracking to it's remote counterpart:
+- First, let's checkout the **Dev** branch within our main TM repo.  We are going to use the *--track* parameter upon our **first** checkout of this branch, to make sure our new local **Dev** branch is tracking to it's remote counterpart:
 
   ```bash
   ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -172,7 +172,7 @@ Checking connectivity... done.
               master
             ```
 
-        - You can list all local and remote branches on the main repo or any submodule by using the -a switch. To show what commit they are at, add the -v switch as well.  Notice the three **Dev** branches we just created (**Dev**, **Dev_[name]**, and **Issue_[nn]**) are all in synch, at the same commit:
+        - You can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch as well.  Notice the three **Dev** branches we just created (**Dev**, **Dev_[name]**, and **Issue_[nn]**) are all in synch, at the same commit:
 
             ```bash
             ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -220,7 +220,7 @@ Checking connectivity... done.
     $ cd code/TM_Flare
     ```
 
-- Checkout the **Dev** branch, if one exists, in the remote project repository. Remember, since this is the **first** checkout of a remote branch, we will use the --track parameter to make sure our new local **Dev** branch is tracking to it's remote counterpart::
+- Checkout the **Dev** branch, if one exists, in the remote project repository. Remember, since this is the **first** checkout of a remote branch, we will use the *--track* parameter to make sure our new local **Dev** branch is tracking to it's remote counterpart::
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
@@ -229,7 +229,7 @@ Checking connectivity... done.
     Switched to a new branch 'Dev'
     ```
 
-  - Remember, you can list all local and remote branches on the main repo or any submodule by using the -a switch. To show what commit they are at, add the -v switch:
+  - Remember, you can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
@@ -419,7 +419,7 @@ Checking connectivity... done.
     no changes added to commit (use "git add" and/or "git commit -a")
     ```
 
-- Running the "git diff --submodules" command will now display your new commit and any associated comment:
+- Running the *git diff --submodules* command will now display your new commit and any associated comment:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM
@@ -445,7 +445,7 @@ Checking connectivity... done.
 
 ### Keep your local repository and submodules up-to-date
 
-- Remember, to verify which branches are tracking to which remote branches, you can use the "git remote show origin" command:
+- Remember, to verify which branches are tracking to which remote branches, you can use the *git remote show origin* command:
     
     ```bash
     $ git remote show origin
@@ -481,7 +481,7 @@ Checking connectivity... done.
 
 - You can see the submodules need to be synched up with our local **Dev** branch as well. Since we were on the **master** branch, we were working with a different set of submodule branches and commits.  Now that we have checked out the **Dev** TM branch, the submodules need to be updated so that the corresponding commits are checked out.  
   
-  - Here is the submodule status before running the "git submodule update" to synch them up with our TM **Dev** branch.  These are the commits that were "pinned" to our **master** branch we were previously on:
+  - Here is the submodule status before running the *git submodule update* to synch them up with our TM **Dev** branch.  These are the commits that were "pinned" to our **master** branch we were previously on:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM
@@ -510,7 +510,7 @@ Checking connectivity... done.
         Submodule path 'code/TM_Website': checked out '1e3032d1d4bfb93f23a7ddae5052312a88508690'
         ```
 
-  - Here is the updated "git status" now showing that we are in synch and nothing appears to be modified on our **Dev** branch or in any of the submodules yet:
+  - Here is the updated *git status* now showing that we are in synch and nothing appears to be modified on our **Dev** branch or in any of the submodules yet:
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -520,7 +520,7 @@ Checking connectivity... done.
         nothing to commit, working directory clean
         ```
 
-  - And here is the updated "git submodule" status. Notice the three submodules that were updated previously for our **Dev** branch are now showing these updated commits and branch names:
+  - And here is the updated *git submodule* status. Notice the three submodules that were updated previously for our **Dev** branch are now showing these updated commits and branch names:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -539,7 +539,7 @@ Checking connectivity... done.
          f419718b9822a7d09d099f8f0c2595f1598cefab qa/TM_QA (4.0.1-6-gf419718)
         ```
 
-- Next, we will do a "git pull" to **fetch and automatically merge** any remote changes into our local working directory:
+- Next, we will do a *git pull* to **fetch and automatically merge** any remote changes into our local working directory:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -549,7 +549,7 @@ Checking connectivity... done.
     Already up-to-date.
     ```
 
-- Or you can choose to do a "git fetch" if you'd like to examine the changes before deciding whether to merge into your local working copy:
+- Or you can choose to do a *git fetch* if you'd like to examine the changes before deciding whether to merge into your local working copy:
     
     ```bash
     (need actual example showing changes here)
@@ -560,7 +560,7 @@ Checking connectivity... done.
      * branch            Dev        -> FETCH_HEAD
     ```
 
-  - After doing a "git fetch", you will need to explicitly merge any changes into your branch:
+  - After doing a *git fetch*, you will need to explicitly merge any changes into your branch:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM
