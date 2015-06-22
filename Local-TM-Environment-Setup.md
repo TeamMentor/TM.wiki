@@ -214,19 +214,19 @@ Checking connectivity... done.
      f419718b9822a7d09d099f8f0c2595f1598cefab ../qa/TM_QA (4.0.1-6-gf419718)
     ```
 
-- If you will be working within on of the submodules, then navigate to the one you would like to work on in your local cloned environment: 
+- Navigate to the submodule you would like to work on within your local cloned environment: 
     
     ```bash
     $ cd code/TM_Flare
     ```
 
-- Checkout the **Dev** branch, if one exists in the remote project repository:
+- Checkout the **Dev** branch, if one exists, in the remote project repository. Remember, since this is the **first** checkout of a remote branch, we will use the --track parameter to make sure our new local **Dev** branch is tracking to it's remote counterpart::
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-    $ git checkout Dev
-    Switched to branch 'Dev'
-    Your branch is up-to-date with 'origin/Dev'.
+    $ git checkout --track remotes/origin/Dev
+    Branch Dev set up to track remote branch Dev from origin.
+    Switched to a new branch 'Dev'
     ```
 
   - Remember, you can list all local and remote branches on the main repo or any submodule by using the -a switch. To show what commit they are at, add the -v switch:
@@ -241,6 +241,27 @@ Checking connectivity... done.
           remotes/origin/Issue_99_some_description_here 05f8773 Testing github workflow
           remotes/origin/master                         6c6bdc6 updated links to remove '/static'
         ```
+  - To verify which branches are tracking to which remote branches, you can use the "git remote show origin" command:
+    
+    ```bash
+    $ git remote show origin
+    * remote origin
+      Fetch URL: git@github.com:TeamMentor/TM_Flare.git
+      Push  URL: git@github.com:TeamMentor/TM_Flare.git
+      HEAD branch: master
+      Remote branches:
+        Dev                                                tracked
+        Dev_Lucy                                           tracked
+        Issue_618_Flare_Wired                              tracked
+        master                                             tracked
+        refs/remotes/origin/Issue_99_some_description_here stale (use 'git remote prune' to remove)
+      Local branches configured for 'git pull':
+        Dev    merges with remote Dev
+        master merges with remote master
+      Local refs configured for 'git push':
+        Dev    pushes to Dev    (up to date)
+        master pushes to master (up to date)
+     ````
 
 - Next create your own **Dev_[Name]** branch:
     
@@ -424,7 +445,7 @@ Checking connectivity... done.
 
 ### Keep your local repository and submodules up-to-date
 
-- To verify which branches are tracking to which remote branches, you can use the "git remote show origin" command:
+- Remember, to verify which branches are tracking to which remote branches, you can use the "git remote show origin" command:
     
     ```bash
     $ git remote show origin
