@@ -53,37 +53,38 @@ Checking connectivity... done.
     cd ../build
     npm_Install TM_4_0_JSON_Data
     ```
-
-    ```bash
-    $ bin/npm_install.sh 
-    Submodule 'TM_4_0_JSON_Data' (git@github.com:TeamMentor/TM_4_0_JSON_Data.git) registered for path 'build/TM_4_0_JSON_Data'
-    Submodule 'code/TM_4_Flare' (git@github.com:TeamMentor/TM_Flare.git) registered for path 'code/TM_Flare'
-    Submodule 'TM_4_0_GraphDB' (git@github.com:TeamMentor/TM_GraphDB.git) registered for path 'code/TM_GraphDB'
-    Submodule 'code/TM_4_Jade' (git@github.com:TeamMentor/TM_Jade.git) registered for path 'code/TM_Jade'
-    Submodule 'code/TM_Shared' (git@github.com:TeamMentor/TM_Shared.git) registered for path 'code/TM_Shared'
-    Submodule 'code/TM_4_Static' (git@github.com:TeamMentor/TM_Static.git) registered for path 'code/TM_Static'
-    Submodule 'code/TM_Website' (git@github.com:TeamMentor/TM_Website.git) registered for path 'code/TM_Website'
-    Submodule 'config/SiteData_TM_4' (git@github.com:TMClients/SiteData_TM.git) registered for path 'config/SiteData_TM'
-    Submodule 'Lib_Docs-json' (git@github.com:TMContent/Lib_Docs-json.git) registered for path 'data/Lib_Docs-json'
-    Submodule 'Lib_UNO' (git@github.com:TMContent/Lib_UNO.git) registered for path 'data/Lib_UNO'
-    Submodule 'Lib_UNO-json' (git@github.com:TMContent/Lib_UNO-json.git) registered for path 'data/Lib_UNO-json'
-    Submodule 'TM_QA' (git@github.com:TeamMentor/TM_QA.git) registered for path 'qa/TM_QA'
-    Cloning into 'build/TM_4_0_JSON_Data'...
-    remote: Counting objects: 210, done.
-    remote: Total 210 (delta 0), reused 0 (delta 0), pack-reused 210
-    Receiving objects: 100% (210/210), 33.43 KiB | 2.00 KiB/s, done.
-    Resolving deltas: 100% (107/107), done.
-    Checking connectivity... done.
-    Submodule path 'build/TM_4_0_JSON_Data': checked out '8da9592ead888edd53fb4032a5dd7bb8c9e59436'
-    Cloning into 'code/TM_Flare'...
-    remote: Counting objects: 64, done.
-    remote: Total 64 (delta 0), reused 0 (delta 0), pack-reused 64
-    Receiving objects: 100% (64/64), 13.14 KiB | 0 bytes/s, done.
-    Resolving deltas: 100% (31/31), done.
-    Checking connectivity... done.
-    Submodule path 'code/TM_Flare': checked out '6c6bdc6c9f93baf0a93114021303e96897a7031f'
-    ...
-    ```
+    
+  - Here is a snippet of the typical stdout when running the npm_install.sh script:
+        ```bash
+        $ bin/npm_install.sh 
+        Submodule 'TM_4_0_JSON_Data' (git@github.com:TeamMentor/TM_4_0_JSON_Data.git) registered for path 'build/TM_4_0_JSON_Data'
+        Submodule 'code/TM_4_Flare' (git@github.com:TeamMentor/TM_Flare.git) registered for path 'code/TM_Flare'
+        Submodule 'TM_4_0_GraphDB' (git@github.com:TeamMentor/TM_GraphDB.git) registered for path 'code/TM_GraphDB'
+        Submodule 'code/TM_4_Jade' (git@github.com:TeamMentor/TM_Jade.git) registered for path 'code/TM_Jade'
+        Submodule 'code/TM_Shared' (git@github.com:TeamMentor/TM_Shared.git) registered for path 'code/TM_Shared'
+        Submodule 'code/TM_4_Static' (git@github.com:TeamMentor/TM_Static.git) registered for path 'code/TM_Static'
+        Submodule 'code/TM_Website' (git@github.com:TeamMentor/TM_Website.git) registered for path 'code/TM_Website'
+        Submodule 'config/SiteData_TM_4' (git@github.com:TMClients/SiteData_TM.git) registered for path 'config/SiteData_TM'
+        Submodule 'Lib_Docs-json' (git@github.com:TMContent/Lib_Docs-json.git) registered for path 'data/Lib_Docs-json'
+        Submodule 'Lib_UNO' (git@github.com:TMContent/Lib_UNO.git) registered for path 'data/Lib_UNO'
+        Submodule 'Lib_UNO-json' (git@github.com:TMContent/Lib_UNO-json.git) registered for path 'data/Lib_UNO-json'
+        Submodule 'TM_QA' (git@github.com:TeamMentor/TM_QA.git) registered for path 'qa/TM_QA'
+        Cloning into 'build/TM_4_0_JSON_Data'...
+        remote: Counting objects: 210, done.
+        remote: Total 210 (delta 0), reused 0 (delta 0), pack-reused 210
+        Receiving objects: 100% (210/210), 33.43 KiB | 2.00 KiB/s, done.
+        Resolving deltas: 100% (107/107), done.
+        Checking connectivity... done.
+        Submodule path 'build/TM_4_0_JSON_Data': checked out '8da9592ead888edd53fb4032a5dd7bb8c9e59436'
+        Cloning into 'code/TM_Flare'...
+        remote: Counting objects: 64, done.
+        remote: Total 64 (delta 0), reused 0 (delta 0), pack-reused 64
+        Receiving objects: 100% (64/64), 13.14 KiB | 0 bytes/s, done.
+        Resolving deltas: 100% (31/31), done.
+        Checking connectivity... done.
+        Submodule path 'code/TM_Flare': checked out '6c6bdc6c9f93baf0a93114021303e96897a7031f'
+        ...
+        ```
 
 ### Create your branch
 
