@@ -37,7 +37,7 @@ Checking connectivity... done.
     $ cd TM
     ```
 
-- The *npm_install.sh* script will initialize and fetch all submodule repos, as well as run node package manager (npm) install on them to ensure all dependencies are installed and registered with node.  
+- The *npm_install.sh* script will initialize and fetch all submodule repos, as well as run *node package manager (npm) install* on them to ensure all dependencies are installed and registered with node.  
 
     ```bash
     $ cat npm_install.sh 
