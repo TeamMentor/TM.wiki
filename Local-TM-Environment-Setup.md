@@ -13,7 +13,7 @@
 ### Fork this repository from Github 
 
 - https://github.com/TeamMentor/TM
-- You can read more about forking on GitHub (here)[https://help.github.com/articles/fork-a-repo/]
+- You can read more about forking on GitHub [here](https://help.github.com/articles/fork-a-repo/)
 
 ### Clone fork to your local environment
 
@@ -121,7 +121,7 @@ Checking connectivity... done.
     $ cd code/TM_Flare
     ```
 
-- Checkout the **Dev** branch if one exists in the remote repository:
+- Checkout the **Dev** branch, if one exists in the remote repository:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
