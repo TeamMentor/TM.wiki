@@ -125,7 +125,7 @@ Checking connectivity... done.
     no changes added to commit (use "git add" and/or "git commit -a")
     ```
 
-  - You can see the submodules need to be updated to be in synch with the **Dev** branch that we are now on.  You can read a bit more detail on this in the section below, entitled [Keep your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date)
+  - You can see the submodules need to be updated to be in synch with the **Dev** branch that we are now on.  You will read a bit more detail on this in the section below about [keeping your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date)
 
   - For now, we will simply run the *git submodule update* command to synch them up:
 
