@@ -5,7 +5,8 @@
 - [Fork this repository from Github](#fork-this-repository-from-github) 
 - [Clone fork to your local environment](#clone-fork-to-your-local-environment) 
 - [Run setup scripts](#navigate-into-the-new-tm-directory-and-run-the-setup-scripts) 
-- [Create your working branch](#create-your-branch) 
+- [Create your development branches in the main TM repo](#create-your-development-branches-in-the-main-tm-repo) 
+- [Create your development branches in a submodule](#create-your-development-branches-in-a-submodule) 
 - [Push your changes to GitHub](#push-your-changes) 
 - [Keep your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date) 
 
@@ -94,9 +95,107 @@ Checking connectivity... done.
         ...
         ```
 
-### Create your branch
+### Create your development branches in the main TM repo
 
-- To view the status of all submodules, including the relative path where they can be located, from our main TM repo use the "git submodule status --recursive" command:
+- First, let's checkout the **Dev** branch within our main TM repo.  We are going to use the --track parameter upon our **first** checkout of this branch, to make sure our new local **Dev** branch is tracking to it's remote counterpart:
+
+  ```bash
+  ~/GitRepo/WebstormProjects/tekgirl77/TM 
+  $ git checkout --track remotes/origin/Dev
+  M code/TM_Flare
+  M code/TM_Jade
+  M code/TM_Website
+  Branch Dev set up to track remote branch Dev from origin.
+  Switched to a new branch 'Dev'
+  ```
+
+  ```bash
+  ~/GitRepo/WebstormProjects/tekgirl77/TM 
+  $ git status
+  On branch Dev
+  Your branch is up-to-date with 'origin/Dev'.
+  Changes not staged for commit:
+    (use "git add <file>..." to update what will be committed)
+    (use "git checkout -- <file>..." to discard changes in working directory)
+
+    modified:   code/TM_Flare (new commits)
+    modified:   code/TM_Jade (new commits)
+    modified:   code/TM_Website (new commits)
+
+    no changes added to commit (use "git add" and/or "git commit -a")
+    ```
+
+  - You can see the submodules need to be updated to be in synch with the **Dev** branch that we are now on.  You can read a bit more detail on this in the section below, entitled [Keep your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date)
+
+  - For now, we will simply run the "git submodule update" command to synch them up:
+
+        ```bash
+        ~/GitRepo/WebstormProjects/tekgirl77/TM 
+        $ git submodule update
+        Submodule path 'code/TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
+        Submodule path 'code/TM_Jade': checked out '5f11fac01ef4b011bf45211d1a73866e6e809fd3'
+        Submodule path 'code/TM_Website': checked out '1e3032d1d4bfb93f23a7ddae5052312a88508690'
+        ```
+
+        ```bash
+        ~/GitRepo/WebstormProjects/tekgirl77/TM 
+        $ git status
+        On branch Dev
+        Your branch is up-to-date with 'origin/Dev'.
+        nothing to commit, working directory clean
+        ```
+
+- Next we will create our own **Dev_[name]** working branch:
+
+    ```bash
+    ~/GitRepo/WebstormProjects/tekgirl77/TM 
+    $ git checkout -b Dev_Salle
+    Switched to a new branch 'Dev_Salle'
+    ```
+    - Since this **Dev_[name]** branch will be in synch with both the local and remote copies of the **origin/Dev** branch that we just fetched and created locally, this will help to control and isolate your local working copy.  
+
+    - If you are going to do work in the main TM repo, then your next step would be to create an **Issue_[nn]** branch here:
+
+        ```bash
+        ~/GitRepo/WebstormProjects/tekgirl77/TM 
+        $ git checkout -b Issue_100_some_description_here
+        Switched to a new branch 'Issue_100_some_description_here'
+        ```
+
+        - The "git branch" command now shows all of our branches we have either cloned or created locally so far:
+            ```
+            ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git branch
+              Dev
+              Dev_Salle
+            * Issue_100_some_description_here
+              master
+            ```
+
+        - You can list all local and remote branches on the main repo or any submodule by using the -a switch. To show what commit they are at, add the -v switch as well.  Notice the three **Dev** branches we just created (**Dev**, **Dev_[name]**, and **Issue_[nn]**) are all in synch, at the same commit:
+
+            ```bash
+            ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git branch -av
+              Dev                                        3a02156 Merge pull request #2 from tekgirl77/Dev
+              Dev_Salle                                  3a02156 Merge pull request #2 from tekgirl77/Dev
+            * Issue_100_some_description_here            3a02156 Merge pull request #2 from tekgirl77/Dev
+              master                                     6165d13 updating master with fix for #864
+              remotes/origin/CR.Beta.11                  6165d13 updating master with fix for #864
+              remotes/origin/Dev                         3a02156 Merge pull request #2 from tekgirl77/Dev
+              remotes/origin/HEAD                        -> origin/master
+              remotes/origin/Issue_618_Flare_Wired       e65472c added tool to do checkout of branch in all repos, updated commit
+              remotes/origin/Issue_859_Config_Refactor   17036bb updated to latest commit
+              remotes/origin/master                      6165d13 updating master with fix for #864
+              remotes/upstream/Dev                       3a02156 Merge pull request #2 from tekgirl77/Dev
+              remotes/upstream/Dev_Salle                 3a02156 Merge pull request #2 from tekgirl77/Dev
+              remotes/upstream/Issue_859_Config_Refactor 17036bb updated to latest commit
+              remotes/upstream/master                    6165d13 updating master with fix for #864
+            ```
+
+### Create your development branches in a submodule 
+
+- To view the relative path to all submodules including their current status, from our main /TM repo use the "git submodule status --recursive" command:
 
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
@@ -115,13 +214,13 @@ Checking connectivity... done.
      f419718b9822a7d09d099f8f0c2595f1598cefab ../qa/TM_QA (4.0.1-6-gf419718)
     ```
 
-- If you will be working within on of the submodules, then navigate to the one you would like to work on in your cloned environment: 
+- If you will be working within on of the submodules, then navigate to the one you would like to work on in your local cloned environment: 
     
     ```bash
     $ cd code/TM_Flare
     ```
 
-- Checkout the **Dev** branch, if one exists in the remote repository:
+- Checkout the **Dev** branch, if one exists in the remote project repository:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
@@ -130,7 +229,7 @@ Checking connectivity... done.
     Your branch is up-to-date with 'origin/Dev'.
     ```
 
-  - You can list all local and remote branches on the main repo or any submodule by using the -a switch. To show what commit they are at, add the -v switch:
+  - Remember, you can list all local and remote branches on the main repo or any submodule by using the -a switch. To show what commit they are at, add the -v switch:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
@@ -187,7 +286,7 @@ Checking connectivity... done.
           (use "git add <file>..." to update what will be committed)
           (use "git checkout -- <file>..." to discard changes in working directory)
 
-        	modified:   README.md
+          modified:   README.md
 
         no changes added to commit (use "git add" and/or "git commit -a")
         ```
@@ -259,8 +358,8 @@ Checking connectivity... done.
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
     $ git remote -v
-    origin	git@github.com:TeamMentor/TM_Flare.git (fetch)
-    origin	git@github.com:TeamMentor/TM_Flare.git (push)
+    origin  git@github.com:TeamMentor/TM_Flare.git (fetch)
+    origin  git@github.com:TeamMentor/TM_Flare.git (push)
     ```
 
 - Here we are pushing and naming our new **Issue_[nn]** branch to the origin location, which is our remote repository hosted on the GitHub server:
@@ -294,7 +393,7 @@ Checking connectivity... done.
       (use "git add <file>..." to update what will be committed)
       (use "git checkout -- <file>..." to discard changes in working directory)
 
-    	modified:   TM_Flare (new commits)
+      modified:   TM_Flare (new commits)
 
     no changes added to commit (use "git add" and/or "git commit -a")
     ```
@@ -352,9 +451,9 @@ Checking connectivity... done.
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM 
     $ git checkout Dev
-    M	code/TM_Flare
-    M	code/TM_Jade
-    M	code/TM_Website
+    M code/TM_Flare
+    M code/TM_Jade
+    M code/TM_Website
     Switched to branch 'Dev'
     Your branch is up-to-date with 'origin/Dev'.
     ```
