@@ -53,8 +53,8 @@ Checking connectivity... done.
     cd ../build
     npm_Install TM_4_0_JSON_Data
     ```
-    
   - Here is a snippet of the typical stdout when running the npm_install.sh script:
+  
         ```bash
         $ bin/npm_install.sh 
         Submodule 'TM_4_0_JSON_Data' (git@github.com:TeamMentor/TM_4_0_JSON_Data.git) registered for path 'build/TM_4_0_JSON_Data'
