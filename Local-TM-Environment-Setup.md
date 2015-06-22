@@ -3,10 +3,10 @@
 ## Table of Contents
 - [Fork this repository from Github](#fork-this-repository-from-github) 
 - [Clone fork to your local environment](#clone-fork-to-your-local-environment) 
-- [Run setup scripts](#navigate-into-the-new-/TM-directory-and-run-the-setup-scripts) 
+- [Run setup scripts](#navigate-into-the-new-tm-directory-and-run-the-setup-scripts) 
 - [Create your working branch](#create-your-branch) 
 - [Push your changes to GitHub](#push-your-changes) 
-- [Keeping your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date) 
+- [Keep your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date) 
 
 
 ### Fork this repository from Github 
