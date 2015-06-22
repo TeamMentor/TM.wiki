@@ -1,7 +1,13 @@
 # Local TM Environment Setup
 
 ## Table of Contents
-[test link](#Create your branch) 
+[Fork this repository from Github](#fork-this-repository-from-github) 
+[Clone fork to your local environment](#clone-fork-to-your-local-environment) 
+[Run setup scripts](#navigate-into-the-new-/TM-directory-and-run-the-setup-scripts)
+[Create your working branch](#create-your-branch)
+[Push your changes to GitHub](#push-your-changes)
+[Keeping your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date)
+
 
 ### Fork this repository from Github 
 - https://github.com/TeamMentor/TM
