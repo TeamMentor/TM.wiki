@@ -86,7 +86,14 @@ $ git submodule status --recursive
 $ cd code/TM_Flare
 ```
 
-- Checkout the **Dev** branch if there is one. You can list all local and remote branches on the main repo or any submodule by using the -a switch, and to show what commit they are at, add the -v switch:
+- Checkout the **Dev** branch if one exists in the remote repository:
+```bash
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+$ git checkout Dev
+Switched to branch 'Dev'
+Your branch is up-to-date with 'origin/Dev'.
+```
+  - You can list all local and remote branches on the main repo or any submodule by using the -a switch. To show what commit they are at, add the -v switch:
 ```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git branch -av
