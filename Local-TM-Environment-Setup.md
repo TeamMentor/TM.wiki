@@ -90,6 +90,7 @@ $ git branch -av
 
 - Next create your own Dev_[Name] branch:
 ```bash
+~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare
 $ git checkout -b Dev_Salle
 Switched to a new branch 'Dev_Salle'
 ```
@@ -129,7 +130,8 @@ Changes not staged for commit:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
-- Use the various "git diff" commands to view and compare a summary of all changes, either from within the submodule or the main repo:
+- Use the various "git diff" commands to view and compare a summary of all changes: 
+  - Either from within the submodule:
 ```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git diff
@@ -142,6 +144,7 @@ index eb5760f..0bfa785 100644
  Repo to hold TM 4.x Flare files
 +
 ```
+  - Or from the main repo to verify changes within all submodules:
 ```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ cd ..
@@ -162,7 +165,11 @@ $ git diff --submodule
 Submodule code/TM_Flare contains modified content
 ```
 
-- Commit your changes once you have reviewed and are satisfied with them:
+- Changing back into the submodule directory, commit your changes once you have reviewed and are satisfied with them:
+```bash
+~/GitRepo/WebstormProjects/tekgirl77/TM/code
+$ cd TM_Flare/ 
+```
 ```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ git commit -am "Testing git workflow with submodules"
@@ -200,10 +207,12 @@ To git@github.com:TeamMentor/TM_Flare.git
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
 $ cd ..
 ```
+
+  - In our case we are on branch "Salle_Dev" within the main TM/ repo:
 ```bash 
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
 $ git status
-On branch Issue_100_some_description_here
+On branch Salle_Dev
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git checkout -- <file>..." to discard changes in working directory)
@@ -221,7 +230,7 @@ Submodule code/TM_Flare b5eaf46..05f8773:
   > Testing github workflow
 ```
 
-- Since the submodules are only pointers to other repositories, updating your submodules will synch them back up with your main repo:
+- Since the submodules are only pointers to other repositories, updating your submodules will synch them back up with the branch you are on in the main repo:
 ```bash
 ~/GitRepo/WebstormProjects/tekgirl77/TM/code
 $ git submodule update
