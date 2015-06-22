@@ -52,7 +52,7 @@ Checking connectivity... done.
     npm_Install TM_Website
     cd ../build
     npm_Install TM_4_0_JSON_Data
-    ```bash
+    ```
 
     ```bash
     $ bin/npm_install.sh 
