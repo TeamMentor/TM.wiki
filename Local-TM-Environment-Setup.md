@@ -13,14 +13,15 @@
 ### Clone main TM repo to your local environment
 
 ```bash
-$ git clone git@github.com:tekgirl77/TM.git 
-Cloning into 'TM'... 
-remote: Counting objects: 162, done. 
-remote: Compressing objects: 100% (3/3), done. 
-remote: Total 162 (delta 0), reused 0 (delta 0), pack-reused 158 
-Receiving objects: 100% (162/162), 17.31 KiB | 0 bytes/s, done. 
-Resolving deltas: 100% (74/74), done. 
-Checking connectivity... done. 
+~/GitRepo/WebstormProjects/tekgirl77 
+$ git clone git@github.com:TeamMentor/TM.git
+Cloning into 'TM'...
+remote: Counting objects: 256, done.
+remote: Compressing objects: 100% (39/39), done.
+remote: Total 256 (delta 17), reused 0 (delta 0), pack-reused 214
+Receiving objects: 100% (256/256), 28.14 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (123/123), done.
+Checking connectivity... done.
 ```
 
 ### Navigate into the new /TM directory and run the setup scripts
