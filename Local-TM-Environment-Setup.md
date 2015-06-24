@@ -2,8 +2,7 @@
 
 ## Table of Contents
 
-- [Fork this repository from Github](#fork-this-repository-from-github) 
-- [Clone fork to your local environment](#clone-fork-to-your-local-environment) 
+- [Clone main TM repo to your local environment](#clone-main-tm-repo-to-your-local-environment) 
 - [Run setup scripts](#navigate-into-the-new-tm-directory-and-run-the-setup-scripts) 
 - [Create your development branches in the main TM repo](#create-your-development-branches-in-the-main-tm-repo) 
 - [Create your development branches in a submodule](#create-your-development-branches-in-a-submodule) 
@@ -11,12 +10,7 @@
 - [Keep your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date) 
 
 
-### Fork this repository from Github 
-
-- https://github.com/TeamMentor/TM
-- You can read more about forking on GitHub [here](https://help.github.com/articles/fork-a-repo/)
-
-### Clone fork to your local environment
+### Clone main TM repo to your local environment
 
 ```bash
 $ git clone git@github.com:tekgirl77/TM.git 
