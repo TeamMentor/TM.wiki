@@ -135,26 +135,30 @@ Checking connectivity... done.
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
-        $ git submodule update
-        Submodule path 'code/TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
-        Submodule path 'code/TM_Jade': checked out '5f11fac01ef4b011bf45211d1a73866e6e809fd3'
-        Submodule path 'code/TM_Website': checked out '1e3032d1d4bfb93f23a7ddae5052312a88508690'
+          $ git submodule update --recursive
+          Submodule path 'code/TM_Flare': checked out 'a7d98d7b0164f183c4a745459e77bbbe5e9d73b4'
+          Submodule path 'code/TM_GraphDB': checked out 'c1191396c5e77ee50e9f5732795eabcfed9c26a5'
+          Submodule path 'code/TM_Jade': checked out '5f11fac01ef4b011bf45211d1a73866e6e809fd3'
+          Submodule path 'code/TM_Static': checked out 'bd6eef45c1c05304daa4c02246147ca911ade13e'
+          Submodule path 'code/TM_Website': checked out 'ae391be43a08838fcb35da4d4ee9a0631053fb2d'
+          Submodule path 'config/SiteData_TM': checked out '5a2fe18c6924b2ee2d8777750acb3207742f76ea'
+          Submodule path 'qa/TM_QA': checked out 'ed430a55532098403c0cc7c4b638554c71030883'
         ```
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
-        $ git status
-        On branch Dev
-        Your branch is up-to-date with 'origin/Dev'.
-        nothing to commit, working directory clean
+          $ git status
+          On branch Dev
+          Your branch is up-to-date with 'origin/Dev'.
+          nothing to commit, working directory clean
         ```
 
 - Next we will create our own **Dev_[name]** working branch:
 
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM 
-    $ git checkout -b Dev_Salle
-    Switched to a new branch 'Dev_Salle'
+      $ git checkout -b Dev_Salle
+      Switched to a new branch 'Dev_Salle'
     ```
     - Since this **Dev_[name]** branch will be in synch with both the local and remote copies of the **origin/Dev** branch that we just fetched and created locally, this will help to control and isolate your local working copy.  
 
@@ -162,39 +166,39 @@ Checking connectivity... done.
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
-        $ git checkout -b Issue_100_some_description_here
-        Switched to a new branch 'Issue_100_some_description_here'
+          $ git checkout -b Issue_100_some_description_here
+          Switched to a new branch 'Issue_100_some_description_here'
         ```
 
         - The *git branch* command now shows all of our branches we have either cloned or created locally so far:
             ```
             ~/GitRepo/WebstormProjects/tekgirl77/TM 
-            $ git branch
-              Dev
-              Dev_Salle
-            * Issue_100_some_description_here
-              master
+              $ git branch
+                Dev
+                Dev_Salle
+              * Issue_100_some_description_here
+                master
             ```
 
         - You can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch as well.  Notice the three **Dev** branches we just created (**Dev**, **Dev_[name]**, and **Issue_[nn]**) are all in synch, at the same commit:
 
             ```bash
             ~/GitRepo/WebstormProjects/tekgirl77/TM 
-            $ git branch -av
-              Dev                                        3a02156 Merge pull request #2 from tekgirl77/Dev
-              Dev_Salle                                  3a02156 Merge pull request #2 from tekgirl77/Dev
-            * Issue_100_some_description_here            3a02156 Merge pull request #2 from tekgirl77/Dev
-              master                                     6165d13 updating master with fix for #864
-              remotes/origin/CR.Beta.11                  6165d13 updating master with fix for #864
-              remotes/origin/Dev                         3a02156 Merge pull request #2 from tekgirl77/Dev
-              remotes/origin/HEAD                        -> origin/master
-              remotes/origin/Issue_618_Flare_Wired       e65472c added tool to do checkout of branch in all repos, updated commit
-              remotes/origin/Issue_859_Config_Refactor   17036bb updated to latest commit
-              remotes/origin/master                      6165d13 updating master with fix for #864
-              remotes/upstream/Dev                       3a02156 Merge pull request #2 from tekgirl77/Dev
-              remotes/upstream/Dev_Salle                 3a02156 Merge pull request #2 from tekgirl77/Dev
-              remotes/upstream/Issue_859_Config_Refactor 17036bb updated to latest commit
-              remotes/upstream/master                    6165d13 updating master with fix for #864
+              $ git branch -av
+                Dev                                        3a02156 Merge pull request #2 from tekgirl77/Dev
+                Dev_Salle                                  3a02156 Merge pull request #2 from tekgirl77/Dev
+              * Issue_100_some_description_here            3a02156 Merge pull request #2 from tekgirl77/Dev
+                master                                     6165d13 updating master with fix for #864
+                remotes/origin/CR.Beta.11                  6165d13 updating master with fix for #864
+                remotes/origin/Dev                         3a02156 Merge pull request #2 from tekgirl77/Dev
+                remotes/origin/HEAD                        -> origin/master
+                remotes/origin/Issue_618_Flare_Wired       e65472c added tool to do checkout of branch in all repos, updated commit
+                remotes/origin/Issue_859_Config_Refactor   17036bb updated to latest commit
+                remotes/origin/master                      6165d13 updating master with fix for #864
+                remotes/upstream/Dev                       3a02156 Merge pull request #2 from tekgirl77/Dev
+                remotes/upstream/Dev_Salle                 3a02156 Merge pull request #2 from tekgirl77/Dev
+                remotes/upstream/Issue_859_Config_Refactor 17036bb updated to latest commit
+                remotes/upstream/master                    6165d13 updating master with fix for #864
             ```
 
 ### Create your development branches in a submodule 
@@ -203,19 +207,19 @@ Checking connectivity... done.
 
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
-    $ git submodule status --recursive
-     00be9cd41f5d101f0d9b57828e829b5e505022e4 ../build/TM_4_0_JSON_Data (heads/master)
-     b5eaf460284771ebff43b932f3f34eb20824e053 TM_Flare (heads/Dev)
-     ba706ca08deb96c09e2a8ed2f71a858e6ddddb30 TM_GraphDB (4.0.1-4-gba706ca)
-     5f11fac01ef4b011bf45211d1a73866e6e809fd3 TM_Jade (heads/Dev)
-     eb5d7e361ac72cdaee514c3e49922e9d29a1b13d TM_Shared (heads/master)
-     7baed52cbbec13aa203c7cc993c91ffc23092a57 TM_Static (heads/master)
-     1e3032d1d4bfb93f23a7ddae5052312a88508690 TM_Website (CR.Beta.11)
-     be6b8dc7910b03b0633ff5f58c11f7e6009e3787 ../config/SiteData_TM (heads/master)
-     5286dbd12f0e6118db3946980d2fae8056343b56 ../data/Lib_Docs-json (heads/master)
-     62511d89212260ae02ee183ff22b1dfc15ec8756 ../data/Lib_UNO (heads/master)
-     c10d4b6bc634f151820e2264ca98eee46b57fa28 ../data/Lib_UNO-json (heads/master)
-     f419718b9822a7d09d099f8f0c2595f1598cefab ../qa/TM_QA (4.0.1-6-gf419718)
+      $ git submodule status --recursive
+       00be9cd41f5d101f0d9b57828e829b5e505022e4 ../build/TM_4_0_JSON_Data (heads/master)
+       b5eaf460284771ebff43b932f3f34eb20824e053 TM_Flare (heads/Dev)
+       ba706ca08deb96c09e2a8ed2f71a858e6ddddb30 TM_GraphDB (4.0.1-4-gba706ca)
+       5f11fac01ef4b011bf45211d1a73866e6e809fd3 TM_Jade (heads/Dev)
+       eb5d7e361ac72cdaee514c3e49922e9d29a1b13d TM_Shared (heads/master)
+       7baed52cbbec13aa203c7cc993c91ffc23092a57 TM_Static (heads/master)
+       1e3032d1d4bfb93f23a7ddae5052312a88508690 TM_Website (CR.Beta.11)
+       be6b8dc7910b03b0633ff5f58c11f7e6009e3787 ../config/SiteData_TM (heads/master)
+       5286dbd12f0e6118db3946980d2fae8056343b56 ../data/Lib_Docs-json (heads/master)
+       62511d89212260ae02ee183ff22b1dfc15ec8756 ../data/Lib_UNO (heads/master)
+       c10d4b6bc634f151820e2264ca98eee46b57fa28 ../data/Lib_UNO-json (heads/master)
+       f419718b9822a7d09d099f8f0c2595f1598cefab ../qa/TM_QA (4.0.1-6-gf419718)
     ```
 
 - Navigate to the submodule you would like to work on within your local cloned environment: 
@@ -228,22 +232,22 @@ Checking connectivity... done.
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-    $ git checkout --track remotes/origin/Dev
-    Branch Dev set up to track remote branch Dev from origin.
-    Switched to a new branch 'Dev'
+      $ git checkout --track remotes/origin/Dev
+      Branch Dev set up to track remote branch Dev from origin.
+      Switched to a new branch 'Dev'
     ```
 
   - Remember, you can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-        $ git branch -av
-        * Dev                                           b5eaf46 working on navigate for editor interface #817
-          master                                        6c6bdc6 updated links to remove '/static'
-          remotes/origin/Dev                            b5eaf46 working on navigate for editor interface #817
-          remotes/origin/HEAD                           -> origin/master
-          remotes/origin/Issue_99_some_description_here 05f8773 Testing github workflow
-          remotes/origin/master                         6c6bdc6 updated links to remove '/static'
+          $ git branch -av
+          * Dev                                           b5eaf46 working on navigate for editor interface #817
+            master                                        6c6bdc6 updated links to remove '/static'
+            remotes/origin/Dev                            b5eaf46 working on navigate for editor interface #817
+            remotes/origin/HEAD                           -> origin/master
+            remotes/origin/Issue_99_some_description_here 05f8773 Testing github workflow
+            remotes/origin/master                         6c6bdc6 updated links to remove '/static'
         ```
   - To verify which branches are tracking to which remote branches, you can use the *git remote show origin* command:
     
@@ -271,25 +275,25 @@ Checking connectivity... done.
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare
-    $ git checkout -b Dev_Salle
-    Switched to a new branch 'Dev_Salle'
+      $ git checkout -b Dev_Salle
+      Switched to a new branch 'Dev_Salle'
     ```
 
 - And finally create your **Issue_[nn]** branch:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-    $ git checkout -b Issue_99_some_issue_description
-    Switched to a new branch 'Issue_99_some_issue_description'
+      $ git checkout -b Issue_99_some_issue_description
+      Switched to a new branch 'Issue_99_some_issue_description'
     ```
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-    $ git branch
-      Dev
-      Dev_Salle
-    * Issue_99_some_issue_description
-      master
+      $ git branch
+        Dev
+        Dev_Salle
+      * Issue_99_some_issue_description
+        master
     ```
  
 ### Push your changes
@@ -300,20 +304,20 @@ Checking connectivity... done.
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-        $ vim README.md 
+          $ vim README.md 
         ```
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-        $ git status
-        On branch Issue_99_some_description_here
-        Changes not staged for commit:
-          (use "git add <file>..." to update what will be committed)
-          (use "git checkout -- <file>..." to discard changes in working directory)
+          $ git status
+          On branch Issue_99_some_description_here
+          Changes not staged for commit:
+            (use "git add <file>..." to update what will be committed)
+            (use "git checkout -- <file>..." to discard changes in working directory)
 
-          modified:   README.md
+            modified:   README.md
 
-        no changes added to commit (use "git add" and/or "git commit -a")
+          no changes added to commit (use "git add" and/or "git commit -a")
         ```
 
 - Use the various "git diff" commands to view and compare a summary of all changes: 
@@ -322,129 +326,129 @@ Checking connectivity... done.
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-        $ git diff
-        diff --git a/README.md b/README.md
-        index eb5760f..0bfa785 100644
-        --- a/README.md
-        +++ b/README.md
-        @@ -1,2 +1,3 @@
-         # TM_4_Flare
-         Repo to hold TM 4.x Flare files
-        +
+          $ git diff
+          diff --git a/README.md b/README.md
+          index eb5760f..0bfa785 100644
+          --- a/README.md
+          +++ b/README.md
+          @@ -1,2 +1,3 @@
+           # TM_4_Flare
+           Repo to hold TM 4.x Flare files
+          +
         ```
 
   - Or from the main TM repo to verify changes within all submodules:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-        $ cd ..
+          $ cd ..
         ```
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
-        $ git diff
-        diff --git a/code/TM_Flare b/code/TM_Flare
-        --- a/code/TM_Flare
-        +++ b/code/TM_Flare
-        @@ -1 +1 @@
-        -Subproject commit b5eaf460284771ebff43b932f3f34eb20824e053
-        +Subproject commit b5eaf460284771ebff43b932f3f34eb20824e053-dirty
+          $ git diff
+          diff --git a/code/TM_Flare b/code/TM_Flare
+          --- a/code/TM_Flare
+          +++ b/code/TM_Flare
+          @@ -1 +1 @@
+          -Subproject commit b5eaf460284771ebff43b932f3f34eb20824e053
+          +Subproject commit b5eaf460284771ebff43b932f3f34eb20824e053-dirty
         ```
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
-        $ git diff --submodule
-        Submodule code/TM_Flare contains modified content
+          $ git diff --submodule
+          Submodule code/TM_Flare contains modified content
         ```
 
 - Once you have reviewed and are satisfied with your changes, let's navigate back into the submodule directory and commit them:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code
-    $ cd TM_Flare/ 
+      $ cd TM_Flare/ 
     ```
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-    $ git commit -am "Testing git workflow with submodules"
-    [Issue_99_some_description_here 399e574] Testing git workflow with submodules
-     1 file changed, 1 insertion(+)
+      $ git commit -am "Testing git workflow with submodules"
+      [Issue_99_some_description_here 399e574] Testing git workflow with submodules
+       1 file changed, 1 insertion(+)
     ```
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-    $ git status
-    On branch Issue_99_some_description_here
-    nothing to commit, working directory clean
+      $ git status
+      On branch Issue_99_some_description_here
+      nothing to commit, working directory clean
     ```
  
 - Once committed, push your changes as normal.  You can verify configured origin and upstream repositories using the *-v* switch:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-    $ git remote -v
-    origin  git@github.com:TeamMentor/TM_Flare.git (fetch)
-    origin  git@github.com:TeamMentor/TM_Flare.git (push)
+      $ git remote -v
+      origin  git@github.com:TeamMentor/TM_Flare.git (fetch)
+      origin  git@github.com:TeamMentor/TM_Flare.git (push)
     ```
 
 - Here we are pushing and naming our new **Issue_[nn]** branch to the origin location, which is our remote repository hosted on the GitHub server:
 
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-    $ git push origin Issue_99_some_description_here:Issue_99_some_description_here
-    Counting objects: 3, done.
-    Delta compression using up to 8 threads.
-    Compressing objects: 100% (2/2), done.
-    Writing objects: 100% (3/3), 328 bytes | 0 bytes/s, done.
-    Total 3 (delta 1), reused 0 (delta 0)
-    To git@github.com:TeamMentor/TM_Flare.git
-     * [new branch]      Issue_99_some_description_here -> Issue_99_some_description_here
+      $ git push origin Issue_99_some_description_here:Issue_99_some_description_here
+      Counting objects: 3, done.
+      Delta compression using up to 8 threads.
+      Compressing objects: 100% (2/2), done.
+      Writing objects: 100% (3/3), 328 bytes | 0 bytes/s, done.
+      Total 3 (delta 1), reused 0 (delta 0)
+      To git@github.com:TeamMentor/TM_Flare.git
+       * [new branch]      Issue_99_some_description_here -> Issue_99_some_description_here
     ```
 
 - If you change directories from the submodule back up into the main TM repo, you will notice that it sees the submodule has been modified:
 
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-    $ cd ../..
+      $ cd ../..
     ```
 
   - In our case we are on our **Dev_[name]** branch within the main TM repo:
     
     ```bash 
     ~/GitRepo/WebstormProjects/tekgirl77/TM
-    $ git status
-    On branch Dev_Salle
-    Changes not staged for commit:
-      (use "git add <file>..." to update what will be committed)
-      (use "git checkout -- <file>..." to discard changes in working directory)
+      $ git status
+      On branch Dev_Salle
+      Changes not staged for commit:
+        (use "git add <file>..." to update what will be committed)
+        (use "git checkout -- <file>..." to discard changes in working directory)
 
-      modified:   TM_Flare (new commits)
+        modified:   TM_Flare (new commits)
 
-    no changes added to commit (use "git add" and/or "git commit -a")
+      no changes added to commit (use "git add" and/or "git commit -a")
     ```
 
 - Running the *git diff --submodules* command will now display your new commit and any associated comment:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM
-    $ git diff --submodule
-    Submodule code/TM_Flare b5eaf46..05f8773:
-      > Testing github workflow
+      $ git diff --submodule
+      Submodule code/TM_Flare b5eaf46..05f8773:
+        > Testing github workflow
     ```
 
 - Since the submodules are only pointers to other repositories, updating your submodules will synch them back up with the branch you are on in the main repo:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM
-    $ git submodule update
-    Submodule path 'TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
+      $ git submodule update
+      Submodule path 'TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
     ```
 
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM
-    $ git status
-    On branch Dev_Salle
-    nothing to commit, working directory clean
+      $ git status
+      On branch Dev_Salle
+      nothing to commit, working directory clean
     ```
 
 ### Keep your local repository and submodules up-to-date
@@ -475,12 +479,12 @@ Checking connectivity... done.
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM 
-    $ git checkout Dev
-    M code/TM_Flare
-    M code/TM_Jade
-    M code/TM_Website
-    Switched to branch 'Dev'
-    Your branch is up-to-date with 'origin/Dev'.
+      $ git checkout Dev
+      M code/TM_Flare
+      M code/TM_Jade
+      M code/TM_Website
+      Switched to branch 'Dev'
+      Your branch is up-to-date with 'origin/Dev'.
     ```
 
 - You can see the submodules need to be synched up with our local **Dev** branch as well. Since we were on the **master** branch, we were working with a different set of submodule branches and commits.  Now that we have checked out the **Dev** TM branch, the submodules need to be updated so that the corresponding commits are checked out.  
@@ -489,68 +493,68 @@ Checking connectivity... done.
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM
-        $ git submodule status
-         00be9cd41f5d101f0d9b57828e829b5e505022e4 build/TM_4_0_JSON_Data (heads/master)
-         6c6bdc6c9f93baf0a93114021303e96897a7031f code/TM_Flare (heads/master)
-         ba706ca08deb96c09e2a8ed2f71a858e6ddddb30 code/TM_GraphDB (4.0.1-4-gba706ca)
-         d9f8b149b0715d184e4940a1f66cf60576ccf145 code/TM_Jade (heads/master)
-         eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
-         7baed52cbbec13aa203c7cc993c91ffc23092a57 code/TM_Static (heads/master)
-         2a32e72f0c98d289441a05fd0f0adacaaca7c2ca code/TM_Website (CR.Beta.11-2-g2a32e72)
-         be6b8dc7910b03b0633ff5f58c11f7e6009e3787 config/SiteData_TM (heads/master)
-         5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
-         62511d89212260ae02ee183ff22b1dfc15ec8756 data/Lib_UNO (heads/master)
-         c10d4b6bc634f151820e2264ca98eee46b57fa28 data/Lib_UNO-json (heads/master)
-         f419718b9822a7d09d099f8f0c2595f1598cefab qa/TM_QA (4.0.1-6-gf419718)
+          $ git submodule status
+           00be9cd41f5d101f0d9b57828e829b5e505022e4 build/TM_4_0_JSON_Data (heads/master)
+           6c6bdc6c9f93baf0a93114021303e96897a7031f code/TM_Flare (heads/master)
+           ba706ca08deb96c09e2a8ed2f71a858e6ddddb30 code/TM_GraphDB (4.0.1-4-gba706ca)
+           d9f8b149b0715d184e4940a1f66cf60576ccf145 code/TM_Jade (heads/master)
+           eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
+           7baed52cbbec13aa203c7cc993c91ffc23092a57 code/TM_Static (heads/master)
+           2a32e72f0c98d289441a05fd0f0adacaaca7c2ca code/TM_Website (CR.Beta.11-2-g2a32e72)
+           be6b8dc7910b03b0633ff5f58c11f7e6009e3787 config/SiteData_TM (heads/master)
+           5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
+           62511d89212260ae02ee183ff22b1dfc15ec8756 data/Lib_UNO (heads/master)
+           c10d4b6bc634f151820e2264ca98eee46b57fa28 data/Lib_UNO-json (heads/master)
+           f419718b9822a7d09d099f8f0c2595f1598cefab qa/TM_QA (4.0.1-6-gf419718)
         ```
 
   - Here we will run our command to synch back up. Notice the submodules are checking out the latest commits that are "pinned" to our TM **Dev** branch:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
-        $ git submodule update
-        Submodule path 'code/TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
-        Submodule path 'code/TM_Jade': checked out '5f11fac01ef4b011bf45211d1a73866e6e809fd3'
-        Submodule path 'code/TM_Website': checked out '1e3032d1d4bfb93f23a7ddae5052312a88508690'
+          $ git submodule update
+          Submodule path 'code/TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
+          Submodule path 'code/TM_Jade': checked out '5f11fac01ef4b011bf45211d1a73866e6e809fd3'
+          Submodule path 'code/TM_Website': checked out '1e3032d1d4bfb93f23a7ddae5052312a88508690'
         ```
 
   - Here is the updated *git status* now showing that we are in synch and nothing appears to be modified on our **Dev** branch or in any of the submodules yet:
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
-        $ git status
-        On branch Dev
-        Your branch is up-to-date with 'origin/Dev'.
-        nothing to commit, working directory clean
+          $ git status
+          On branch Dev
+          Your branch is up-to-date with 'origin/Dev'.
+          nothing to commit, working directory clean
         ```
 
   - And here is the updated *git submodule* status. Notice the three submodules that were updated previously for our **Dev** branch are now showing these updated commits and branch names:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
-        $ git submodule 
-         00be9cd41f5d101f0d9b57828e829b5e505022e4 build/TM_4_0_JSON_Data (heads/master)
-         b5eaf460284771ebff43b932f3f34eb20824e053 code/TM_Flare (heads/Dev)
-         ba706ca08deb96c09e2a8ed2f71a858e6ddddb30 code/TM_GraphDB (4.0.1-4-gba706ca)
-         5f11fac01ef4b011bf45211d1a73866e6e809fd3 code/TM_Jade (heads/Dev)
-         eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
-         7baed52cbbec13aa203c7cc993c91ffc23092a57 code/TM_Static (heads/master)
-         1e3032d1d4bfb93f23a7ddae5052312a88508690 code/TM_Website (CR.Beta.11)
-         be6b8dc7910b03b0633ff5f58c11f7e6009e3787 config/SiteData_TM (heads/master)
-         5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
-         62511d89212260ae02ee183ff22b1dfc15ec8756 data/Lib_UNO (heads/master)
-         c10d4b6bc634f151820e2264ca98eee46b57fa28 data/Lib_UNO-json (heads/master)
-         f419718b9822a7d09d099f8f0c2595f1598cefab qa/TM_QA (4.0.1-6-gf419718)
+          $ git submodule 
+           00be9cd41f5d101f0d9b57828e829b5e505022e4 build/TM_4_0_JSON_Data (heads/master)
+           b5eaf460284771ebff43b932f3f34eb20824e053 code/TM_Flare (heads/Dev)
+           ba706ca08deb96c09e2a8ed2f71a858e6ddddb30 code/TM_GraphDB (4.0.1-4-gba706ca)
+           5f11fac01ef4b011bf45211d1a73866e6e809fd3 code/TM_Jade (heads/Dev)
+           eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
+           7baed52cbbec13aa203c7cc993c91ffc23092a57 code/TM_Static (heads/master)
+           1e3032d1d4bfb93f23a7ddae5052312a88508690 code/TM_Website (CR.Beta.11)
+           be6b8dc7910b03b0633ff5f58c11f7e6009e3787 config/SiteData_TM (heads/master)
+           5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
+           62511d89212260ae02ee183ff22b1dfc15ec8756 data/Lib_UNO (heads/master)
+           c10d4b6bc634f151820e2264ca98eee46b57fa28 data/Lib_UNO-json (heads/master)
+           f419718b9822a7d09d099f8f0c2595f1598cefab qa/TM_QA (4.0.1-6-gf419718)
         ```
 
 - Next, we will do a *git pull* to **fetch and automatically merge** any remote changes into our local working directory:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM 
-    $ git pull origin Dev
-    From github.com:TeamMentor/TM
-     * branch            Dev        -> FETCH_HEAD
-    Already up-to-date.
+      $ git pull origin Dev
+      From github.com:TeamMentor/TM
+       * branch            Dev        -> FETCH_HEAD
+      Already up-to-date.
     ```
 
 - Or you can choose to do a *git fetch* if you'd like to examine the changes before deciding whether to merge into your local working copy:
@@ -559,28 +563,28 @@ Checking connectivity... done.
     (need actual example showing changes here)
 
     ~/GitRepo/WebstormProjects/tekgirl77/TM
-    $ git fetch origin Dev
-    From github.com:TeamMentor/TM
-     * branch            Dev        -> FETCH_HEAD
+      $ git fetch origin Dev
+      From github.com:TeamMentor/TM
+       * branch            Dev        -> FETCH_HEAD
     ```
 
   - After doing a *git fetch*, you will need to explicitly merge any changes into your branch:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM
-        $ git merge (need actual example here when we have new commits)
+          $ git merge (need actual example here when we have new commits)
         ```
 
 - Now we need to synch up our **Dev_[name]** branch with any changes we just pulled into the **Dev** branch in the previous step:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
-    $ git checkout Dev_Salle
+      $ git checkout Dev_Salle
     ```
 
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
     (add example of actual changes being merged as well as ability to cherry-pick merged commits here)
-    $ git merge Dev
-    Already up-to-date.
+      $ git merge Dev
+      Already up-to-date.
     ```
