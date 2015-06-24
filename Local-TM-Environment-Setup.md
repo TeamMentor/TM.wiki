@@ -60,34 +60,35 @@ Checking connectivity... done.
   - Here is a snippet of the typical stdout when running the *npm_install.sh* script:
 
         ```bash
-        $ bin/npm_install.sh 
-        Submodule 'TM_4_0_JSON_Data' (git@github.com:TeamMentor/TM_4_0_JSON_Data.git) registered for path 'build/TM_4_0_JSON_Data'
-        Submodule 'code/TM_4_Flare' (git@github.com:TeamMentor/TM_Flare.git) registered for path 'code/TM_Flare'
-        Submodule 'TM_4_0_GraphDB' (git@github.com:TeamMentor/TM_GraphDB.git) registered for path 'code/TM_GraphDB'
-        Submodule 'code/TM_4_Jade' (git@github.com:TeamMentor/TM_Jade.git) registered for path 'code/TM_Jade'
-        Submodule 'code/TM_Shared' (git@github.com:TeamMentor/TM_Shared.git) registered for path 'code/TM_Shared'
-        Submodule 'code/TM_4_Static' (git@github.com:TeamMentor/TM_Static.git) registered for path 'code/TM_Static'
-        Submodule 'code/TM_Website' (git@github.com:TeamMentor/TM_Website.git) registered for path 'code/TM_Website'
-        Submodule 'config/SiteData_TM_4' (git@github.com:TMClients/SiteData_TM.git) registered for path 'config/SiteData_TM'
-        Submodule 'Lib_Docs-json' (git@github.com:TMContent/Lib_Docs-json.git) registered for path 'data/Lib_Docs-json'
-        Submodule 'Lib_UNO' (git@github.com:TMContent/Lib_UNO.git) registered for path 'data/Lib_UNO'
-        Submodule 'Lib_UNO-json' (git@github.com:TMContent/Lib_UNO-json.git) registered for path 'data/Lib_UNO-json'
-        Submodule 'TM_QA' (git@github.com:TeamMentor/TM_QA.git) registered for path 'qa/TM_QA'
-        Cloning into 'build/TM_4_0_JSON_Data'...
-        remote: Counting objects: 210, done.
-        remote: Total 210 (delta 0), reused 0 (delta 0), pack-reused 210
-        Receiving objects: 100% (210/210), 33.43 KiB | 2.00 KiB/s, done.
-        Resolving deltas: 100% (107/107), done.
-        Checking connectivity... done.
-        Submodule path 'build/TM_4_0_JSON_Data': checked out '8da9592ead888edd53fb4032a5dd7bb8c9e59436'
-        Cloning into 'code/TM_Flare'...
-        remote: Counting objects: 64, done.
-        remote: Total 64 (delta 0), reused 0 (delta 0), pack-reused 64
-        Receiving objects: 100% (64/64), 13.14 KiB | 0 bytes/s, done.
-        Resolving deltas: 100% (31/31), done.
-        Checking connectivity... done.
-        Submodule path 'code/TM_Flare': checked out '6c6bdc6c9f93baf0a93114021303e96897a7031f'
-        ...
+        ~/GitRepo/WebstormProjects/tekgirl77/TM
+          $ bin/npm_install.sh 
+          Submodule 'TM_4_0_JSON_Data' (git@github.com:TeamMentor/TM_4_0_JSON_Data.git) registered for path 'build/TM_4_0_JSON_Data'
+          Submodule 'code/TM_4_Flare' (git@github.com:TeamMentor/TM_Flare.git) registered for path 'code/TM_Flare'
+          Submodule 'TM_4_0_GraphDB' (git@github.com:TeamMentor/TM_GraphDB.git) registered for path 'code/TM_GraphDB'
+          Submodule 'code/TM_4_Jade' (git@github.com:TeamMentor/TM_Jade.git) registered for path 'code/TM_Jade'
+          Submodule 'code/TM_Shared' (git@github.com:TeamMentor/TM_Shared.git) registered for path 'code/TM_Shared'
+          Submodule 'code/TM_4_Static' (git@github.com:TeamMentor/TM_Static.git) registered for path 'code/TM_Static'
+          Submodule 'code/TM_Website' (git@github.com:TeamMentor/TM_Website.git) registered for path 'code/TM_Website'
+          Submodule 'config/SiteData_TM_4' (git@github.com:TMClients/SiteData_TM.git) registered for path 'config/SiteData_TM'
+          Submodule 'Lib_Docs-json' (git@github.com:TMContent/Lib_Docs-json.git) registered for path 'data/Lib_Docs-json'
+          Submodule 'Lib_UNO' (git@github.com:TMContent/Lib_UNO.git) registered for path 'data/Lib_UNO'
+          Submodule 'Lib_UNO-json' (git@github.com:TMContent/Lib_UNO-json.git) registered for path 'data/Lib_UNO-json'
+          Submodule 'TM_QA' (git@github.com:TeamMentor/TM_QA.git) registered for path 'qa/TM_QA'
+          Cloning into 'build/TM_4_0_JSON_Data'...
+          remote: Counting objects: 210, done.
+          remote: Total 210 (delta 0), reused 0 (delta 0), pack-reused 210
+          Receiving objects: 100% (210/210), 33.43 KiB | 2.00 KiB/s, done.
+          Resolving deltas: 100% (107/107), done.
+          Checking connectivity... done.
+          Submodule path 'build/TM_4_0_JSON_Data': checked out '8da9592ead888edd53fb4032a5dd7bb8c9e59436'
+          Cloning into 'code/TM_Flare'...
+          remote: Counting objects: 64, done.
+          remote: Total 64 (delta 0), reused 0 (delta 0), pack-reused 64
+          Receiving objects: 100% (64/64), 13.14 KiB | 0 bytes/s, done.
+          Resolving deltas: 100% (31/31), done.
+          Checking connectivity... done.
+          Submodule path 'code/TM_Flare': checked out '6c6bdc6c9f93baf0a93114021303e96897a7031f'
+          ...
         ```
 
 ### Create your development branches in the main TM repo
@@ -96,26 +97,34 @@ Checking connectivity... done.
 
   ```bash
   ~/GitRepo/WebstormProjects/tekgirl77/TM 
-  $ git checkout --track remotes/origin/Dev
-  M code/TM_Flare
-  M code/TM_Jade
-  M code/TM_Website
-  Branch Dev set up to track remote branch Dev from origin.
-  Switched to a new branch 'Dev'
+    $ git checkout --track remotes/origin/Dev
+    M   code/TM_Flare
+    M   code/TM_GraphDB
+    M   code/TM_Jade
+    M   code/TM_Static
+    M   code/TM_Website
+    M   config/SiteData_TM
+    M   qa/TM_QA
+    Branch Dev set up to track remote branch Dev from origin.
+    Switched to a new branch 'Dev'
   ```
 
   ```bash
   ~/GitRepo/WebstormProjects/tekgirl77/TM 
-  $ git status
-  On branch Dev
-  Your branch is up-to-date with 'origin/Dev'.
-  Changes not staged for commit:
-    (use "git add <file>..." to update what will be committed)
-    (use "git checkout -- <file>..." to discard changes in working directory)
+    $ git status
+    On branch Dev
+    Your branch is up-to-date with 'origin/Dev'.
+    Changes not staged for commit:
+      (use "git add <file>..." to update what will be committed)
+      (use "git checkout -- <file>..." to discard changes in working directory)
 
-    modified:   code/TM_Flare (new commits)
-    modified:   code/TM_Jade (new commits)
-    modified:   code/TM_Website (new commits)
+      modified:   code/TM_Flare (new commits)
+      modified:   code/TM_GraphDB (new commits)
+      modified:   code/TM_Jade (new commits)
+      modified:   code/TM_Static (new commits)
+      modified:   code/TM_Website (new commits)
+      modified:   config/SiteData_TM (new commits)
+      modified:   qa/TM_QA (new commits)
 
     no changes added to commit (use "git add" and/or "git commit -a")
     ```
