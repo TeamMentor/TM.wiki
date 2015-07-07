@@ -171,7 +171,7 @@
           master
       ```
 
-        - You can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch as well.  Notice the three **Dev** branches we just created (**Dev**, **Dev_[name]**, and **Issue_[nn]**) are all in synch, at the same commit:
+        - You can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch as well.  Notice the branches we just created (**Dev** and **Issue_[nn]_[description]**) are all in synch, at the same commit:
 
             ```bash
             ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -438,7 +438,7 @@
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM
       $ git status
-      On branch Dev_Salle
+      On branch Issue_100_some_description_here
       nothing to commit, working directory clean
     ```
 
