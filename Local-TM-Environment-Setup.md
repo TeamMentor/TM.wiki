@@ -563,14 +563,15 @@
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM
-          $ git merge (need actual example here when we have new commits)
+          $ git merge Dev
+          (need actual example here when we have new commits)
         ```
 
-- Now we need to synch up our **Dev_[name]** branch with any changes we just pulled into the **Dev** branch in the previous step:
+- Now we need to synch up our **Issue_[nn]_[description]** branch with any changes we just pulled into the **Dev** branch in the previous step:
     
     ```bash
-    ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
-      $ git checkout Dev_Salle
+    ~/GitRepo/WebstormProjects/tekgirl77/TM
+      $ git checkout Issue_100_some_description_here
     ```
 
     ```bash
