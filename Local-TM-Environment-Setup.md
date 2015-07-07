@@ -153,73 +153,65 @@
           nothing to commit, working directory clean
         ```
 
-- Next we will create our own **Dev_[name]** working branch:
+- If you are going to do work in the main TM repo, then your next step would be to create an **Issue_[nn]_[description]** branch here:
 
-    ```bash
-    ~/GitRepo/WebstormProjects/tekgirl77/TM 
-      $ git checkout -b Dev_Salle
-      Switched to a new branch 'Dev_Salle'
-    ```
-    - Since this **Dev_[name]** branch will be in synch with both the local and remote copies of the **origin/Dev** branch that we just fetched and created locally, this will help to control and isolate your local working copy.  
 
-    - If you are going to do work in the main TM repo, then your next step would be to create an **Issue_[nn]** branch here:
+  ```bash
+  ~/GitRepo/WebstormProjects/tekgirl77/TM 
+    $ git checkout -b Issue_100_some_description_here
+    Switched to a new branch 'Issue_100_some_description_here'
+  ```
 
-        ```bash
-        ~/GitRepo/WebstormProjects/tekgirl77/TM 
-          $ git checkout -b Issue_100_some_description_here
-          Switched to a new branch 'Issue_100_some_description_here'
-        ```
-
-        - The *git branch* command now shows all of our branches we have either cloned or created locally so far:
-            ```
-            ~/GitRepo/WebstormProjects/tekgirl77/TM 
-              $ git branch
-                Dev
-                Dev_Salle
-              * Issue_100_some_description_here
-                master
-            ```
+  - The *git branch* command now shows all of our branches we have either cloned or created locally so far:
+      ```
+      ~/GitRepo/WebstormProjects/tekgirl77/TM 
+        $ git branch
+          Dev
+        * Issue_100_some_description_here
+          master
+      ```
 
         - You can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch as well.  Notice the three **Dev** branches we just created (**Dev**, **Dev_[name]**, and **Issue_[nn]**) are all in synch, at the same commit:
 
             ```bash
             ~/GitRepo/WebstormProjects/tekgirl77/TM 
               $ git branch -av
-                Dev                                        3a02156 Merge pull request #2 from tekgirl77/Dev
-                Dev_Salle                                  3a02156 Merge pull request #2 from tekgirl77/Dev
-              * Issue_100_some_description_here            3a02156 Merge pull request #2 from tekgirl77/Dev
-                master                                     6165d13 updating master with fix for #864
-                remotes/origin/CR.Beta.11                  6165d13 updating master with fix for #864
-                remotes/origin/Dev                         3a02156 Merge pull request #2 from tekgirl77/Dev
-                remotes/origin/HEAD                        -> origin/master
-                remotes/origin/Issue_618_Flare_Wired       e65472c added tool to do checkout of branch in all repos, updated commit
-                remotes/origin/Issue_859_Config_Refactor   17036bb updated to latest commit
-                remotes/origin/master                      6165d13 updating master with fix for #864
-                remotes/upstream/Dev                       3a02156 Merge pull request #2 from tekgirl77/Dev
-                remotes/upstream/Dev_Salle                 3a02156 Merge pull request #2 from tekgirl77/Dev
-                remotes/upstream/Issue_859_Config_Refactor 17036bb updated to latest commit
-                remotes/upstream/master                    6165d13 updating master with fix for #864
+                Dev                                      cb8d439 updating gulp and angular
+              * Issue_100_some_description_here          cb8d439 updating gulp and angular
+                master                                   203a993 Merge pull request #11 from TeamMentor/Issue_880_882-take2
+                remotes/origin/CR.Beta.11                6165d13 updating master with fix for #864
+                remotes/origin/Dev                       cb8d439 updating gulp and angular
+                remotes/origin/HEAD                      -> origin/master
+                remotes/origin/Issue_618_Flare_Wired     1432a7a updated commits for TM_Flare and TM_Website
+                remotes/origin/Issue_859_Config_Refactor 17036bb updated to latest commit
+                remotes/origin/Issue_879                 8f0ae0b Fixing tabbing
+                remotes/origin/Issue_880_882-take2       4841d8f Fixing issue 880 and 882 - removing Librarie submodules frommaster
+                remotes/origin/Issue_884                 a97de02 Fixing issue 884
+                remotes/origin/Issue_887                 3ba8ab2 add latest Beta json files
+                remotes/origin/master                    203a993 Merge pull request #11 from TeamMentor/Issue_880_882-take2
             ```
 
 ### Create your development branches in a submodule 
 
-- To view the relative path to all submodules including their current status, from our main /TM repo use the *git submodule status --recursive* command:
+- To view the relative path to all submodules including their current status, from our main /TM repo use the *git submodule status --recursive* command; the *--recursive* parameter will make sure any sub-sub-modules are also displayed, if there are any:
 
     ```bash
-    ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
+    ~/GitRepo/WebstormProjects/tekgirl77/TM 
       $ git submodule status --recursive
-       00be9cd41f5d101f0d9b57828e829b5e505022e4 ../build/TM_4_0_JSON_Data (heads/master)
-       b5eaf460284771ebff43b932f3f34eb20824e053 TM_Flare (heads/Dev)
-       ba706ca08deb96c09e2a8ed2f71a858e6ddddb30 TM_GraphDB (4.0.1-4-gba706ca)
-       5f11fac01ef4b011bf45211d1a73866e6e809fd3 TM_Jade (heads/Dev)
-       eb5d7e361ac72cdaee514c3e49922e9d29a1b13d TM_Shared (heads/master)
-       7baed52cbbec13aa203c7cc993c91ffc23092a57 TM_Static (heads/master)
-       1e3032d1d4bfb93f23a7ddae5052312a88508690 TM_Website (CR.Beta.11)
-       be6b8dc7910b03b0633ff5f58c11f7e6009e3787 ../config/SiteData_TM (heads/master)
-       5286dbd12f0e6118db3946980d2fae8056343b56 ../data/Lib_Docs-json (heads/master)
-       62511d89212260ae02ee183ff22b1dfc15ec8756 ../data/Lib_UNO (heads/master)
-       c10d4b6bc634f151820e2264ca98eee46b57fa28 ../data/Lib_UNO-json (heads/master)
-       f419718b9822a7d09d099f8f0c2595f1598cefab ../qa/TM_QA (4.0.1-6-gf419718)
+       81f25abf3b1eda8ee63671e8f5fb527beb1778ce build/TM_4_0_JSON_Data (heads/master)
+      -a4d29804d7f3a3d4e794d4bbd411ee1f6a8fa037 build/TM_Gulp
+      -edceaedc586957cf1626129cf4b978b9fdfede7e code/TM_Angular
+       9df54e393b6b438af61f8e6dbfa06781b785b465 code/TM_Flare (heads/Dev)
+       c1191396c5e77ee50e9f5732795eabcfed9c26a5 code/TM_GraphDB (4.0.1-7-gc119139)
+       60eb58af5e47142b4461cc138dff97d2139c966d code/TM_Jade (remotes/origin/Dev)
+       eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
+       f0189de04d4e6c598a0e6023df7763e5be722ca9 code/TM_Static (f0189de)
+       42d147514d20edea677e4e9209a36715f707ba62 code/TM_Website (remotes/origin/Dev)
+       7104fc7eff7b64a88e23b98fd65fa20cffbd3c9e config/SiteData_TM (remotes/origin/Dev)
+       5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
+      -5aa393b2395255ee5fb0c34f2e665e232867964c data/Lib_UNO
+      -1ce443c15f63e6b153b51e79170d2df17ceda220 data/Lib_UNO-json
+       fc7629f1ce8a9fed4c615d5f8c0e3e4b05935698 qa/TM_QA (4.0.1-17-gfc7629f)
     ```
 
 - Navigate to the submodule you would like to work on within your local cloned environment: 
@@ -237,49 +229,51 @@
       Switched to a new branch 'Dev'
     ```
 
-  - Remember, you can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch:
+  - Remember, you can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch.  Here you can see both the remote and our local copy of the **Dev** branch are at the same commit, as expected:
         
         ```bash
-        ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
+        ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare
           $ git branch -av
-          * Dev                                           b5eaf46 working on navigate for editor interface #817
-            master                                        6c6bdc6 updated links to remove '/static'
-            remotes/origin/Dev                            b5eaf46 working on navigate for editor interface #817
-            remotes/origin/HEAD                           -> origin/master
-            remotes/origin/Issue_99_some_description_here 05f8773 Testing github workflow
-            remotes/origin/master                         6c6bdc6 updated links to remove '/static'
+          * Dev                                  9df54e3 Merge pull request #7 from TeamMentor/Dev_Lucy
+            master                               6c6bdc6 updated links to remove '/static'
+            remotes/origin/Dev                   9df54e3 Merge pull request #7 from TeamMentor/Dev_Lucy
+            remotes/origin/Dev_Lucy              db089e6 change filters over to checkboxes
+            remotes/origin/HEAD                  -> origin/master
+            remotes/origin/Issue_618_Flare_Wired 892fda9 wired dynamic content to navigation
+            remotes/origin/Issue_869             6a16688 update templates for layouts #869
+            remotes/origin/Issue_870             50a0c8d update pages for #870
+            remotes/origin/Issue_871             81b816a make side navs clickable not hoverable #871
+            remotes/origin/Issue_876             7a60112 start going through pages and checking everything in safari #876
+            remotes/origin/master                6c6bdc6 updated links to remove '/static'
         ```
+  
   - To verify which branches are tracking to which remote branches, you can use the *git remote show origin* command:
     
     ```bash
-    $ git remote show origin
-    * remote origin
-      Fetch URL: git@github.com:TeamMentor/TM_Flare.git
-      Push  URL: git@github.com:TeamMentor/TM_Flare.git
-      HEAD branch: master
-      Remote branches:
-        Dev                                                tracked
-        Dev_Lucy                                           tracked
-        Issue_618_Flare_Wired                              tracked
-        master                                             tracked
-        refs/remotes/origin/Issue_99_some_description_here stale (use 'git remote prune' to remove)
-      Local branches configured for 'git pull':
-        Dev    merges with remote Dev
-        master merges with remote master
-      Local refs configured for 'git push':
-        Dev    pushes to Dev    (up to date)
-        master pushes to master (up to date)
+    ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare
+      $ git remote show origin
+      * remote origin
+        Fetch URL: git@github.com:TeamMentor/TM_Flare.git
+        Push  URL: git@github.com:TeamMentor/TM_Flare.git
+        HEAD branch: master
+        Remote branches:
+          Dev                   tracked
+          Dev_Lucy              tracked
+          Issue_618_Flare_Wired tracked
+          Issue_869             tracked
+          Issue_870             tracked
+          Issue_871             tracked
+          Issue_876             tracked
+          master                tracked
+        Local branches configured for 'git pull':
+          Dev    merges with remote Dev
+          master merges with remote master
+        Local refs configured for 'git push':
+          Dev    pushes to Dev    (up to date)
+          master pushes to master (up to date)
      ````
 
-- Next create your own **Dev_[Name]** branch:
-    
-    ```bash
-    ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare
-      $ git checkout -b Dev_Salle
-      Switched to a new branch 'Dev_Salle'
-    ```
-
-- And finally create your **Issue_[nn]** branch:
+- Next create your **Issue_[nn]_[description]** branch:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
@@ -291,7 +285,6 @@
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
       $ git branch
         Dev
-        Dev_Salle
       * Issue_99_some_issue_description
         master
     ```
@@ -411,13 +404,11 @@
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
       $ cd ../..
     ```
-
-  - In our case we are on our **Dev_[name]** branch within the main TM repo:
     
     ```bash 
     ~/GitRepo/WebstormProjects/tekgirl77/TM
       $ git status
-      On branch Dev_Salle
+      On branch Issue_100_some_description_here
       Changes not staged for commit:
         (use "git add <file>..." to update what will be committed)
         (use "git checkout -- <file>..." to discard changes in working directory)
