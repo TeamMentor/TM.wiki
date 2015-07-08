@@ -8,6 +8,7 @@
 - [Create your development branches in a submodule](#create-your-development-branches-in-a-submodule) 
 - [Push your changes to GitHub](#push-your-changes) 
 - [Keep your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date) 
+- [Process Diagrams](https://github.com/TeamMentor/TM/wiki/TM-Git-Process-Diagrams)
 
 
 ### Clone main TM repo to your local environment
@@ -580,3 +581,7 @@
       $ git merge Dev
       Already up-to-date.
     ```
+
+### Process Diagrams
+
+- Click [here to view diagrams](https://github.com/TeamMentor/TM/wiki/TM-Git-Process-Diagrams) of the processes described above.
