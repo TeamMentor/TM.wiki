@@ -1,0 +1,1 @@
+![Initial TM Local Environment Setup](https://cloud.githubusercontent.com/assets/6649463/8577640/540c8c0e-2567-11e5-99c6-9e9d4bf92388.jpg)
