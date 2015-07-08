@@ -424,16 +424,33 @@
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM
       $ git diff --submodule
-      Submodule code/TM_Flare b5eaf46..05f8773:
+      Submodule code/TM_Flare 9df54e3..57621dc:
         > Testing github workflow
     ```
 
-    - Since the submodules are only pointers to other repositories, updating your submodules will synch them back up with the branch you are on in the main repo:
+- Running the *git diff* command will display the entire commit hashes:
+
+    ```bash
+    ~/GitRepo/WebstormProjects/tekgirl77/TM 
+      $ git diff
+      diff --git a/code/TM_Flare b/code/TM_Flare
+      index 9df54e3..57621dc 160000
+      --- a/code/TM_Flare
+      +++ b/code/TM_Flare
+      @@ -1 +1 @@
+      -Subproject commit 9df54e393b6b438af61f8e6dbfa06781b785b465
+      +Subproject commit 57621dc58d3708c1402ab4faa389741c59b2a5d1
+
+    ```
+
+- Now you can either reset your submodules back to the original commit or you can commit the changes you just made again to "pin" them to the branch you are ona t the main TM repo level.
+
+    - Since the submodules are only pointers to other repositories, updating your submodules will synch them back up to their previous saved state that was "pinned" to the branch you are on in the main repo:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM
           $ git submodule update
-          Submodule path 'TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
+          Submodule path 'TM_Flare': checked out '9df54e393b6b438af61f8e6dbfa06781b785b465'
         ```
 
         ```bash
@@ -443,9 +460,9 @@
           nothing to commit, working directory clean
         ```
 
-     - If you are working on multiple submodules or would like the change you just pushed to be "pinned" to the main TM repo branch you have checked out, then you can commit your branch at the main TM Repo level.
+    - If you are working on multiple submodules or would like the change you just pushed to be "pinned" to the main TM repo branch you have checked out, then you can commit your branch at the main TM Repo level.
 
-       - In our case we are on Issue_100_some_description_here on the main TM repo.  Once we commit at the main TM repo level, we will be "pinning" these submodule changes to our TM repo branch:
+      - In our case we are on Issue_100_some_description_here on the main TM repo.  Once we commit at the main TM repo level, we will be "pinning" these submodule changes to our TM repo branch:
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
