@@ -314,15 +314,13 @@
           no changes added to commit (use "git add" and/or "git commit -a")
         ```
 
-- Use the various "git diff" commands to view and compare a summary of all changes: 
-  
-  - Either from within the submodule:
-        
+- Use the various "git diff" command to view and compare a summary of all changes within the submodule: 
+          
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
           $ git diff
           diff --git a/README.md b/README.md
-          index eb5760f..0bfa785 100644
+          index 9df54e3..57621dc 100644
           --- a/README.md
           +++ b/README.md
           @@ -1,2 +1,3 @@
@@ -331,41 +329,12 @@
           +
         ```
 
-  - Or from the main TM repo to verify changes within all submodules:
-        
-        ```bash
-        ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
-          $ cd ..
-        ```
-        
-        ```bash
-        ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
-          $ git diff
-          diff --git a/code/TM_Flare b/code/TM_Flare
-          --- a/code/TM_Flare
-          +++ b/code/TM_Flare
-          @@ -1 +1 @@
-          -Subproject commit b5eaf460284771ebff43b932f3f34eb20824e053
-          +Subproject commit b5eaf460284771ebff43b932f3f34eb20824e053-dirty
-        ```
-        
-        ```bash
-        ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
-          $ git diff --submodule
-          Submodule code/TM_Flare contains modified content
-        ```
-
-- Once you have reviewed and are satisfied with your changes, let's navigate back into the submodule directory and commit them:
-    
-    ```bash
-    ~/GitRepo/WebstormProjects/tekgirl77/TM/code
-      $ cd TM_Flare/ 
-    ```
+- Once you have reviewed and are satisfied with your changes, let's commit them:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
       $ git commit -am "Testing git workflow with submodules"
-      [Issue_99_some_description_here 399e574] Testing git workflow with submodules
+      [Issue_99_some_description_here 57621dc] Testing git workflow with submodules
        1 file changed, 1 insertion(+)
     ```
     
@@ -419,7 +388,7 @@
       no changes added to commit (use "git add" and/or "git commit -a")
     ```
 
-- Running the *git diff --submodules* command will now display your new commit and any associated comment:
+- Running the *git diff --submodules* command will display your new commit and any associated comment:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM
@@ -443,7 +412,7 @@
 
     ```
 
-- Now you can either reset your submodules back to the original commit or you can commit the changes you just made again to "pin" them to the branch you are ona t the main TM repo level.
+- Now you can either reset your submodules back to the original commit that was "pinned" to the main TM repo branch you are on, or you can commit the changes you just made again to "pin" them to this branch at the main TM repo level.
 
     - Since the submodules are only pointers to other repositories, updating your submodules will synch them back up to their previous saved state that was "pinned" to the branch you are on in the main repo:
         
@@ -460,7 +429,7 @@
           nothing to commit, working directory clean
         ```
 
-    - If you are working on multiple submodules or would like the change you just pushed to be "pinned" to the main TM repo branch you have checked out, then you can commit your branch at the main TM Repo level.
+    - If you are working on multiple submodules or would like the changes you just commited on the submodule to be "pinned" to the main TM repo branch you have checked out, then you can commit your branch at the main TM Repo level.
 
       - In our case we are on Issue_100_some_description_here on the main TM repo.  Once we commit at the main TM repo level, we will be "pinning" these submodule changes to our TM repo branch:
 
