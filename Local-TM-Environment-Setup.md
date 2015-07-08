@@ -314,7 +314,7 @@
           no changes added to commit (use "git add" and/or "git commit -a")
         ```
 
-- Use the various "git diff" command to view and compare a summary of all changes within the submodule: 
+- Use the "git diff" command to view and compare a summary of all changes within the submodule: 
           
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
