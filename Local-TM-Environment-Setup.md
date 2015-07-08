@@ -428,20 +428,66 @@
         > Testing github workflow
     ```
 
-- Since the submodules are only pointers to other repositories, updating your submodules will synch them back up with the branch you are on in the main repo:
-    
-    ```bash
-    ~/GitRepo/WebstormProjects/tekgirl77/TM
-      $ git submodule update
-      Submodule path 'TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
-    ```
+    - Since the submodules are only pointers to other repositories, updating your submodules will synch them back up with the branch you are on in the main repo:
+        
+        ```bash
+        ~/GitRepo/WebstormProjects/tekgirl77/TM
+          $ git submodule update
+          Submodule path 'TM_Flare': checked out 'b5eaf460284771ebff43b932f3f34eb20824e053'
+        ```
 
-    ```bash
-    ~/GitRepo/WebstormProjects/tekgirl77/TM
-      $ git status
-      On branch Issue_100_some_description_here
-      nothing to commit, working directory clean
-    ```
+        ```bash
+        ~/GitRepo/WebstormProjects/tekgirl77/TM
+          $ git status
+          On branch Issue_100_some_description_here
+          nothing to commit, working directory clean
+        ```
+
+     - If you are working on multiple submodules or would like the change you just pushed to be "pinned" to the main TM repo branch you have checked out, then you can commit your branch at the main TM Repo level.
+
+       - In our case we are on Issue_100_some_description_here on the main TM repo.  Once we commit at the main TM repo level, we will be "pinning" these submodule changes to our TM repo branch:
+
+        ```bash
+        ~/GitRepo/WebstormProjects/tekgirl77/TM 
+        $ git commit -am "Pinning TM_Flare at commit 57621d"
+        [Issue_100_some_description_here d3cbb7f] Pinning TM_Flare at commit 57621d
+        1 file changed, 1 insertion(+), 1 deletion(-)
+        ```
+
+        ```bash
+        ~/GitRepo/WebstormProjects/tekgirl77/TM 
+          $ git status
+          On branch Issue_100_some_description_here
+          nothing to commit, working directory clean
+        ```
+
+      - Now, each time we check our "Issue_100_some_description_here" branch out on the main TM repo and run a *git submodule update* command, this submodule will be at this "pinned" commit:
+
+        ```bash
+        ~/GitRepo/WebstormProjects/tekgirl77/TM 
+          $ git checkout Issue_100_some_description_here 
+          M code/TM_Flare
+          Switched to branch 'Issue_100_some_description_here'
+        ```
+
+        ```bash
+        ~/GitRepo/WebstormProjects/tekgirl77/TM 
+          $ git status
+          On branch Issue_100_some_description_here
+          Changes not staged for commit:
+            (use "git add <file>..." to update what will be committed)
+            (use "git checkout -- <file>..." to discard changes in working directory)
+
+            modified:   code/TM_Flare (new commits)
+
+          no changes added to commit (use "git add" and/or "git commit -a")
+        ```
+
+        ```bash
+        ~/GitRepo/WebstormProjects/tekgirl77/TM 
+          $ git submodule update
+          Submodule path 'code/TM_Flare': checked out '57621dc58d3708c1402ab4faa389741c59b2a5d1'
+        ```
 
 ### Keep your local repository and submodules up-to-date
 
