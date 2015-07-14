@@ -667,7 +667,7 @@
          no changes added to commit (use "git add" and/or "git commit -a")
       ```
 
-   - Running *git submodule* now will show us the latest submodule commits:
+   - Running *git submodule* now will show us the submodule commits that have been modified:
       
       ```bash
       ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -701,7 +701,7 @@
          Submodule path 'qa/TM_QA': checked out '2b2a04b9a852a2eda9f868b21503badc4eadfb81'
       ```
 
-   - But wait, why does our *git submodule* command still show some of our submodules preceded by a dash and no remote branch displayed?
+   - But wait, why does our *git submodule* command still show some of our submodules preceded by a *dash* and no remote tracking branch displayed?
 
       ```bash
       ~/GitRepo/WebstormProjects/tekgirl77/TM 
