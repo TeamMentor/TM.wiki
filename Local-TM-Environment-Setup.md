@@ -130,9 +130,9 @@
     no changes added to commit (use "git add" and/or "git commit -a")
     ```
 
-  - You can see the submodules need to be updated to be in synch with the **Dev** branch that we are now on.  You will read a bit more detail on this in the section below about [keeping your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date)
+  - You can see the submodules need to be updated to be in sync with the **Dev** branch that we are now on.  You will read a bit more detail on this in the section below about [keeping your working copies in sync](#keep-your-local-repository-and-submodules-up-to-date)
 
-  - For now, we will simply run the *git submodule update* command to synch them up:
+  - For now, we will simply run the *git submodule update* command to sync them up:
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -172,7 +172,7 @@
           master
       ```
 
-        - You can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch as well.  Notice the branches we just created (**Dev** and **Issue_[nn]_[description]**) are all in synch, at the same commit:
+        - You can list all local and remote branches on the main repo or any submodule by using the *-a* switch. To show what commit they are at, add the *-v* switch as well.  Notice the branches we just created (**Dev** and **Issue_[nn]_[description]**) are all in sync, at the same commit:
 
             ```bash
             ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -414,7 +414,7 @@
 
 - Now you can either reset your submodules back to the original commit that was "pinned" to the main TM repo branch you are on, or you can commit the changes you just made again to "pin" them to this branch at the main TM repo level.
 
-    - Since the submodules are only pointers to other repositories, updating your submodules will synch them back up to their previous saved state that was "pinned" to the branch you are on in the main repo:
+    - Since the submodules are only pointers to other repositories, updating your submodules will sync them back up to their previous saved state that was "pinned" to the branch you are on in the main repo:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM
@@ -499,7 +499,7 @@
         master pushes to master (up to date)
     ```
 
-- First we will make sure we have the **Dev** branch checked out in our main TM repo so we can synch up with any changes on our remote **origin/Dev** GitHub repo:
+- First we will make sure we have the **Dev** branch checked out in our main TM repo so we can sync up with any changes on our remote **origin/Dev** GitHub repo:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -511,9 +511,9 @@
       Your branch is up-to-date with 'origin/Dev'.
     ```
 
-- You can see the submodules need to be synched up with our local **Dev** branch as well. Since we were on the **master** branch, we were working with a different set of submodule branches and commits.  Now that we have checked out the **Dev** TM branch, the submodules need to be updated so that the corresponding commits are checked out.  
+- You can see the submodules need to be synced up with our local **Dev** branch as well. Since we were on the **master** branch, we were working with a different set of submodule branches and commits.  Now that we have checked out the **Dev** TM branch, the submodules need to be updated so that the corresponding commits are checked out.  
   
-  - Here is the submodule status before running the *git submodule update* to synch them up with our TM **Dev** branch.  These are the commits that were "pinned" to our **master** branch we were previously on:
+  - Here is the submodule status before running the *git submodule update* to sync them up with our TM **Dev** branch.  These are the commits that were "pinned" to our **master** branch we were previously on:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM
@@ -532,7 +532,7 @@
            f419718b9822a7d09d099f8f0c2595f1598cefab qa/TM_QA (4.0.1-6-gf419718)
         ```
 
-  - Here we will run our command to synch back up. Notice the submodules are checking out the latest commits that are "pinned" to our TM **Dev** branch:
+  - Here we will run our command to sync back up. Notice the submodules are checking out the latest commits that are "pinned" to our TM **Dev** branch:
         
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -542,7 +542,7 @@
           Submodule path 'code/TM_Website': checked out '1e3032d1d4bfb93f23a7ddae5052312a88508690'
         ```
 
-  - Here is the updated *git status* now showing that we are in synch and nothing appears to be modified on our **Dev** branch or in any of the submodules yet:
+  - Here is the updated *git status* now showing that we are in sync and nothing appears to be modified on our **Dev** branch or in any of the submodules yet:
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -646,7 +646,7 @@
           9 files changed, 15 insertions(+), 15 deletions(-)
       ```
 
-   - After the latest merge with our **Dev** branch, when we run a git status we see many submodules were also updated and "pinned" to this branch:
+   - After the latest merge with our **Dev** branch, when we run a *git status* command, we see many submodules were also updated:
       
       ```bash
       ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -667,7 +667,7 @@
          no changes added to commit (use "git add" and/or "git commit -a")
       ```
 
-   - Running *git submodule* now will show us the submodule commits that have been added or removed to each:
+   - Running *git submodule* now will show us the latest submodule commits:
       
       ```bash
       ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -701,7 +701,7 @@
          Submodule path 'qa/TM_QA': checked out '2b2a04b9a852a2eda9f868b21503badc4eadfb81'
       ```
 
-   - But wait - why does our *git submodule* command still show some of our submodules preceded by a dash and no remote branch displayed?
+   - But wait, why does our *git submodule* command still show some of our submodules preceded by a dash and no remote branch displayed?
 
       ```bash
       ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -722,7 +722,7 @@
           2b2a04b9a852a2eda9f868b21503badc4eadfb81 qa/TM_QA (4.0.1-24-g2b2a04b)
        ```
 
-       - This is because **new** submodules were added to our release, but have not yet been initialized.  You can either run *git submodule init* or simply run the */TM/bin/npm_install.sh* script, and these new submodules will be initialized on your local environment as a part of the release.
+       - This is because **new** submodules were added to this release, but have not yet been initialized.  You can either run *git submodule init* or simply run the */TM/bin/npm_install.sh* script, and these new submodules will be initialized on your local environment as a part of the release.
 
          ```bash
          ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -784,7 +784,7 @@
           (need actual example here when we have new commits)
         ```
 
-- Now we need to synch up our **Issue_[nn]_[description]** branch with any changes we just pulled into the **Dev** branch in the previous step:
+- Now we need to sync up our **Issue_[nn]_[description]** branch with any changes we just pulled into the **Dev** branch in the previous step:
     
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM
