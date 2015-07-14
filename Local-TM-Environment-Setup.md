@@ -7,7 +7,7 @@
 - [Create your development branches in the main TM repo](#create-your-development-branches-in-the-main-tm-repo) 
 - [Create your development branches in a submodule](#create-your-development-branches-in-a-submodule) 
 - [Push your changes to GitHub](#push-your-changes) 
-- [Keep your working copies in synch](#keep-your-local-repository-and-submodules-up-to-date) 
+- [Keep your working copies in sync](#keep-your-local-repository-and-submodules-up-to-date) 
 - [Process Diagrams](https://github.com/TeamMentor/TM/wiki/TM-Git-Process-Diagrams)
 
 
@@ -314,7 +314,7 @@
           no changes added to commit (use "git add" and/or "git commit -a")
         ```
 
-- Use the "git diff" command to view and compare a summary of all changes within the submodule: 
+- Use the *git diff* command to view and compare a summary of all changes within the submodule: 
           
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
@@ -354,7 +354,7 @@
       origin  git@github.com:TeamMentor/TM_Flare.git (push)
     ```
 
-- Here we are pushing and naming our new **Issue_[nn]** branch to the origin location, which is our remote repository hosted on the GitHub server:
+- Here we are pushing and naming our new **Issue_[nn]_[description]** branch to the origin location, which is our remote repository hosted on the GitHub server:
 
     ```bash
     ~/GitRepo/WebstormProjects/tekgirl77/TM/code/TM_Flare 
@@ -431,7 +431,7 @@
 
     - If you are working on multiple submodules or would like the changes you just commited on the submodule to be "pinned" to the main TM repo branch you have checked out, then you can commit your branch at the main TM Repo level.
 
-      - In our case we are on Issue_100_some_description_here on the main TM repo.  Once we commit at the main TM repo level, we will be "pinning" these submodule changes to our TM repo branch:
+      - In our case we are on **Issue_100_some_description_here** on the main TM repo.  Once we commit at the main TM repo level, we will be "pinning" these submodule changes to our TM repo branch:
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -447,7 +447,7 @@
           nothing to commit, working directory clean
         ```
 
-      - Now, each time we check our "Issue_100_some_description_here" branch out on the main TM repo and run a *git submodule update* command, this submodule will be at this "pinned" commit:
+      - Now, each time we check our **Issue_100_some_description_here** branch out on the main TM repo and run a *git submodule update* command, this submodule will be at this "pinned" commit:
 
         ```bash
         ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -573,13 +573,197 @@
 
 - Next, we will do a *git pull* to **fetch and automatically merge** any remote changes into our local working directory:
     
-    ```bash
-    ~/GitRepo/WebstormProjects/tekgirl77/TM 
-      $ git pull origin Dev
-      From github.com:TeamMentor/TM
-       * branch            Dev        -> FETCH_HEAD
-      Already up-to-date.
-    ```
+      ```bash
+      ~/GitRepo/WebstormProjects/tekgirl77/TM 
+         $ git pull origin Dev
+         remote: Counting objects: 41, done.
+         remote: Compressing objects: 100% (23/23), done.
+         remote: Total 41 (delta 18), reused 7 (delta 7), pack-reused 9
+         Unpacking objects: 100% (41/41), done.
+         From github.com:TeamMentor/TM
+          * branch            Dev        -> FETCH_HEAD
+            1a6592a..733bd65  Dev        -> origin/Dev
+         Fetching submodule build/TM_4_0_JSON_Data
+         remote: Counting objects: 8, done.
+         remote: Total 8 (delta 7), reused 7 (delta 7), pack-reused 1
+         Unpacking objects: 100% (8/8), done.
+         From github.com:TeamMentor/TM_4_0_JSON_Data
+            81f25ab..4cc3a0c  master     -> origin/master
+         Fetching submodule code/TM_Flare
+         remote: Counting objects: 141, done.
+         remote: Compressing objects: 100% (137/137), done.
+         remote: Total 141 (delta 73), reused 0 (delta 0), pack-reused 0
+         Receiving objects: 100% (141/141), 22.19 KiB | 0 bytes/s, done.
+         Resolving deltas: 100% (73/73), done.
+         From github.com:TeamMentor/TM_Flare
+            36a7874..424fa1a  Dev        -> origin/Dev
+            ff81a53..74c3c0e  Dev_Lucy   -> origin/Dev_Lucy
+          * [new branch]      Issue_874  -> origin/Issue_874
+         Fetching submodule code/TM_Jade
+         remote: Counting objects: 2, done.
+         remote: Compressing objects: 100% (2/2), done.
+         remote: Total 2 (delta 0), reused 0 (delta 0), pack-reused 0
+         Unpacking objects: 100% (2/2), done.
+         From github.com:TeamMentor/TM_Jade
+            a2bde33..1cd31f4  Dev        -> origin/Dev
+         Fetching submodule code/TM_Static
+         remote: Counting objects: 116, done.
+         remote: Compressing objects: 100% (112/112), done.
+         remote: Total 116 (delta 54), reused 0 (delta 0), pack-reused 0
+         Receiving objects: 100% (116/116), 46.37 KiB | 0 bytes/s, done.
+         Resolving deltas: 100% (54/54), done.
+         From github.com:TeamMentor/TM_Static
+            4c3d139..a7a74de  Dev        -> origin/Dev
+            617af3a..6732138  Dev_Lucy   -> origin/Dev_Lucy
+            a4cdf68..8b69c01  Issue_721  -> origin/Issue_721
+          * [new branch]      Issue_874  -> origin/Issue_874
+         Fetching submodule code/TM_Website
+         remote: Counting objects: 20, done.
+         remote: Compressing objects: 100% (19/19), done.
+         remote: Total 20 (delta 6), reused 0 (delta 0), pack-reused 0
+         Unpacking objects: 100% (20/20), done.
+         From github.com:TeamMentor/TM_Website
+            f31dc96..51b344e  Dev        -> origin/Dev
+         Fetching submodule qa/TM_QA
+         remote: Counting objects: 26, done.
+         remote: Compressing objects: 100% (16/16), done.
+         remote: Total 26 (delta 14), reused 5 (delta 5), pack-reused 1
+         Unpacking objects: 100% (26/26), done.
+         From github.com:TeamMentor/TM_QA
+            d640779..2b2a04b  Dev        -> origin/Dev
+            73794eb..314692f  master     -> origin/master
+         Updating 1a6592a..733bd65
+         Fast-forward
+          bin/reload_data.bat    | 14 +++++++-------
+          build/TM_4_0_JSON_Data |  2 +-
+          build/TM_Gulp          |  2 +-
+          code/TM_Angular        |  2 +-
+          code/TM_Flare          |  2 +-
+          code/TM_Jade           |  2 +-
+          code/TM_Static         |  2 +-
+          code/TM_Website        |  2 +-
+          qa/TM_QA               |  2 +-
+          9 files changed, 15 insertions(+), 15 deletions(-)
+      ```
+
+   - After the latest merge with our **Dev** branch, when we run a git status we see many submodules were also updated and "pinned" to this branch:
+      
+      ```bash
+      ~/GitRepo/WebstormProjects/tekgirl77/TM 
+         $ git status
+         On branch Dev
+         Your branch is up-to-date with 'origin/Dev'.
+         Changes not staged for commit:
+           (use "git add <file>..." to update what will be committed)
+           (use "git checkout -- <file>..." to discard changes in working directory)
+
+            modified:   build/TM_4_0_JSON_Data (new commits)
+            modified:   code/TM_Flare (new commits)
+            modified:   code/TM_Jade (new commits)
+            modified:   code/TM_Static (new commits)
+            modified:   code/TM_Website (new commits)
+            modified:   qa/TM_QA (new commits)
+
+         no changes added to commit (use "git add" and/or "git commit -a")
+      ```
+
+   - Running *git submodule* now will show us the submodule commits that have been added or removed to each:
+      
+      ```bash
+      ~/GitRepo/WebstormProjects/tekgirl77/TM 
+         $ git submodule
+         +81f25abf3b1eda8ee63671e8f5fb527beb1778ce build/TM_4_0_JSON_Data (heads/master)
+         -c8a6eb8b339d7fb598669700251e8ffb2066c341 build/TM_Gulp
+         -1dbfd2bb74a3281595e611e400059724b7f2ba4f code/TM_Angular
+         +36a78740add5d34601153c406d1061d9ae013bdd code/TM_Flare (heads/Dev)
+          c1191396c5e77ee50e9f5732795eabcfed9c26a5 code/TM_GraphDB (4.0.1-7-gc119139)
+         +a2bde331d564430a7783a9ee46712378db598e18 code/TM_Jade (remotes/origin/Dev_Lucy-5-ga2bde33)
+          eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
+         +4c3d1396e47f686642f10d2db8c24a73d7a4210d code/TM_Static (4c3d139)
+         +f31dc9670ea0011bb1a550af36e3d98f481f27a9 code/TM_Website (remotes/origin/Issue_618_Flare_Wired-10-gf31dc96)
+          7104fc7eff7b64a88e23b98fd65fa20cffbd3c9e config/SiteData_TM (remotes/origin/Dev)
+          5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
+         -5aa393b2395255ee5fb0c34f2e665e232867964c data/Lib_UNO
+         -1ce443c15f63e6b153b51e79170d2df17ceda220 data/Lib_UNO-json
+         +d640779bc5f0aa08df2284769e9be61f2f5c83ef qa/TM_QA (4.0.1-19-gd640779)
+      ```
+
+   - Now, we simply do a *git submodule update* to resync our submodules back up with our updated TM repo **Dev** branch:
+
+      ```bash
+      ~/GitRepo/WebstormProjects/tekgirl77/TM 
+         $ git submodule update
+         Submodule path 'build/TM_4_0_JSON_Data': checked out '4cc3a0c002fad180f86d32ccab22fc74998c675e'
+         Submodule path 'code/TM_Flare': checked out '424fa1a51321ddec1ab3c0df0bc43a7c907b53fe'
+         Submodule path 'code/TM_Jade': checked out '1cd31f45f130a6cdf92f677710d9dd0e1f7cd8a8'
+         Submodule path 'code/TM_Static': checked out 'a7a74de7618290f8f9d06ef989f4b22f6f4ecd78'
+         Submodule path 'code/TM_Website': checked out '51b344e6faa0b2a4bb2432a988eb78db9b5e8232'
+         Submodule path 'qa/TM_QA': checked out '2b2a04b9a852a2eda9f868b21503badc4eadfb81'
+      ```
+
+   - But wait - why does our *git submodule* command still show some of our submodules preceded by a dash and no remote branch displayed?
+
+      ```bash
+      ~/GitRepo/WebstormProjects/tekgirl77/TM 
+         $ git submodule 
+          4cc3a0c002fad180f86d32ccab22fc74998c675e build/TM_4_0_JSON_Data (remotes/origin/HEAD)
+         -c8a6eb8b339d7fb598669700251e8ffb2066c341 build/TM_Gulp
+         -1dbfd2bb74a3281595e611e400059724b7f2ba4f code/TM_Angular
+          424fa1a51321ddec1ab3c0df0bc43a7c907b53fe code/TM_Flare (remotes/origin/Dev)
+          c1191396c5e77ee50e9f5732795eabcfed9c26a5 code/TM_GraphDB (4.0.1-7-gc119139)
+          1cd31f45f130a6cdf92f677710d9dd0e1f7cd8a8 code/TM_Jade (remotes/origin/Dev)
+          eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
+          a7a74de7618290f8f9d06ef989f4b22f6f4ecd78 code/TM_Static (remotes/origin/Dev)
+          51b344e6faa0b2a4bb2432a988eb78db9b5e8232 code/TM_Website (remotes/origin/Dev)
+          7104fc7eff7b64a88e23b98fd65fa20cffbd3c9e config/SiteData_TM (remotes/origin/Dev)
+          5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
+         -5aa393b2395255ee5fb0c34f2e665e232867964c data/Lib_UNO
+         -1ce443c15f63e6b153b51e79170d2df17ceda220 data/Lib_UNO-json
+          2b2a04b9a852a2eda9f868b21503badc4eadfb81 qa/TM_QA (4.0.1-24-g2b2a04b)
+       ```
+
+       - This is because **new** submodules were added to our release, but have not yet been initialized.  You can either run *git submodule init* or simply run the */TM/bin/npm_install.sh* script, and these new submodules will be initialized on your local environment as a part of the release.
+
+         ```bash
+         ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ bin/npm_install.sh 
+            Submodule 'config/TM_Gulp' (git@github.com:TeamMentor/TM_Gulp.git) registered for path 'build/TM_Gulp'
+            Submodule 'code/TM_Angular' (git@github.com:TeamMentor/TM_Angular.git) registered for path 'code/TM_Angular'
+            Submodule 'Lib_UNO' (git@github.com:tm-sme/Lib_UNO.git) registered for path 'data/Lib_UNO'
+            Submodule 'Lib_UNO-json' (git@github.com:tm-sme/Lib_UNO-json.git) registered for path 'data/Lib_UNO-json'
+            Cloning into 'build/TM_Gulp'...
+            remote: Counting objects: 78, done.
+            remote: Compressing objects: 100% (15/15), done.
+            remote: Total 78 (delta 6), reused 0 (delta 0), pack-reused 63
+            Receiving objects: 100% (78/78), 11.45 KiB | 0 bytes/s, done.
+            Resolving deltas: 100% (36/36), done.
+            Checking connectivity... done.
+            Submodule path 'build/TM_Gulp': checked out 'c8a6eb8b339d7fb598669700251e8ffb2066c341'
+            Cloning into 'code/TM_Angular'...
+            ...
+         ```
+
+      - After initializing the new submodules using the */TM/bin/npm_install.sh* script, our *git submodule* command now shows us all commits as well as the remote branch of that commit:
+
+         ```
+         ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git submodule 
+             4cc3a0c002fad180f86d32ccab22fc74998c675e build/TM_4_0_JSON_Data (remotes/origin/HEAD)
+             c8a6eb8b339d7fb598669700251e8ffb2066c341 build/TM_Gulp (heads/master)
+             1dbfd2bb74a3281595e611e400059724b7f2ba4f code/TM_Angular (heads/master)
+             424fa1a51321ddec1ab3c0df0bc43a7c907b53fe code/TM_Flare (remotes/origin/Dev)
+             c1191396c5e77ee50e9f5732795eabcfed9c26a5 code/TM_GraphDB (4.0.1-7-gc119139)
+             1cd31f45f130a6cdf92f677710d9dd0e1f7cd8a8 code/TM_Jade (remotes/origin/Dev)
+             eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
+             a7a74de7618290f8f9d06ef989f4b22f6f4ecd78 code/TM_Static (remotes/origin/Dev)
+             51b344e6faa0b2a4bb2432a988eb78db9b5e8232 code/TM_Website (remotes/origin/Dev)
+             7104fc7eff7b64a88e23b98fd65fa20cffbd3c9e config/SiteData_TM (remotes/origin/Dev)
+             5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
+             5aa393b2395255ee5fb0c34f2e665e232867964c data/Lib_UNO (remotes/origin/Beta)
+             1ce443c15f63e6b153b51e79170d2df17ceda220 data/Lib_UNO-json (remotes/origin/Beta)
+             2b2a04b9a852a2eda9f868b21503badc4eadfb81 qa/TM_QA (4.0.1-24-g2b2a04b)
+         ```
+
 
 - Or you can choose to do a *git fetch* if you'd like to examine the changes before deciding whether to merge into your local working copy:
     
@@ -617,3 +801,4 @@
 ### Process Diagrams
 
 - Click [here to view diagrams](https://github.com/TeamMentor/TM/wiki/TM-Git-Process-Diagrams) of the processes described above.
+      
