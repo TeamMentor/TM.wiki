@@ -722,7 +722,7 @@
           2b2a04b9a852a2eda9f868b21503badc4eadfb81 qa/TM_QA (4.0.1-24-g2b2a04b)
        ```
 
-       - This is because **new** submodules were added to this release, but have not yet been initialized.  You can either run *git submodule init* or simply run the */TM/bin/npm_install.sh* script, and these new submodules will be initialized on your local environment as a part of the release.
+       - This is because **new** submodules were added to this release, but have not yet been initialized from our parent TM repo.  You can either run *git submodule init* and *git submodule update* or simply run the */TM/bin/npm_install.sh* script, and these new submodules will be initialized within your local environment as a part of the release.
 
          ```bash
          ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -784,19 +784,224 @@
           (need actual example here when we have new commits)
         ```
 
-- Now we need to sync up our **Issue_[nn]_[description]** branch with any changes we just pulled into the **Dev** branch in the previous step:
-    
-    ```bash
-    ~/GitRepo/WebstormProjects/tekgirl77/TM
-      $ git checkout Issue_100_some_description_here
-    ```
+- Now let's walk through syncing up our **Issue_[nn]_[description]** branch with any changes we just pulled into the **Dev** branch.
 
-    ```bash
-    ~/GitRepo/WebstormProjects/tekgirl77/TM/code 
-    (add example of actual changes being merged as well as ability to cherry-pick merged commits here)
-      $ git merge Dev
-      Already up-to-date.
-    ```
+   - In this example, we have just pulled down the following changes to our **Dev** branch:
+
+      ```bash
+      ~/GitRepo/WebstormProjects/tekgirl77/TM 
+         $ git pull origin Dev
+         remote: Counting objects: 3, done.
+         remote: Compressing objects: 100% (3/3), done.
+         remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+         Unpacking objects: 100% (3/3), done.
+         From github.com:TeamMentor/TM
+          * branch            Dev        -> FETCH_HEAD
+            733bd65..1253768  Dev        -> origin/Dev
+         Fetching submodule code/TM_Website
+         remote: Counting objects: 5, done.
+         remote: Compressing objects: 100% (5/5), done.
+         remote: Total 5 (delta 0), reused 0 (delta 0), pack-reused 0
+         Unpacking objects: 100% (5/5), done.
+         From github.com:TeamMentor/TM_Website
+            51b344e..fae1baa  Dev        -> origin/Dev
+         Updating 733bd65..1253768
+         Fast-forward
+          code/TM_Website | 2 +-
+          1 file changed, 1 insertion(+), 1 deletion(-)
+      ```
+
+      - We can see in the *git pull origin Dev* merge above, that the **TM_Website** submodule has been modified.  Running a *git status* also shows that we need to run a *git submodule* command to sync it back up with our main TM repo: 
+
+         ```bash
+         ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git status
+            On branch Dev
+            Your branch is up-to-date with 'origin/Dev'.
+            Changes not staged for commit:
+              (use "git add <file>..." to update what will be committed)
+              (use "git checkout -- <file>..." to discard changes in working directory)
+
+               modified:   code/TM_Website (new commits)
+
+            no changes added to commit (use "git add" and/or "git commit -a")
+         ```
+
+         ```bash
+         ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git submodule update
+            Submodule path 'code/TM_Website': checked out 'fae1baa799b1c4626d28dc0a1159e769de3cae95'
+         ```
+         
+         ```bash
+         ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git status
+            On branch Dev
+            Your branch is up-to-date with 'origin/Dev'.
+            nothing to commit, working directory clean
+         ```
+
+         ```bash
+         ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git submodule 
+            4cc3a0c002fad180f86d32ccab22fc74998c675e build/TM_4_0_JSON_Data (remotes/origin/HEAD)
+            c8a6eb8b339d7fb598669700251e8ffb2066c341 build/TM_Gulp (heads/master)
+            1dbfd2bb74a3281595e611e400059724b7f2ba4f code/TM_Angular (heads/master)
+            424fa1a51321ddec1ab3c0df0bc43a7c907b53fe code/TM_Flare (remotes/origin/Dev)
+            c1191396c5e77ee50e9f5732795eabcfed9c26a5 code/TM_GraphDB (4.0.1-7-gc119139)
+            1cd31f45f130a6cdf92f677710d9dd0e1f7cd8a8 code/TM_Jade (remotes/origin/Dev)
+            eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
+            a7a74de7618290f8f9d06ef989f4b22f6f4ecd78 code/TM_Static (remotes/origin/Dev)
+            fae1baa799b1c4626d28dc0a1159e769de3cae95 code/TM_Website (remotes/origin/Dev)
+            7104fc7eff7b64a88e23b98fd65fa20cffbd3c9e config/SiteData_TM (remotes/origin/Dev)
+            5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
+            5aa393b2395255ee5fb0c34f2e665e232867964c data/Lib_UNO (remotes/origin/Beta)
+            1ce443c15f63e6b153b51e79170d2df17ceda220 data/Lib_UNO-json (remotes/origin/Beta)
+            2b2a04b9a852a2eda9f868b21503badc4eadfb81 qa/TM_QA (4.0.1-24-g2b2a04b)
+         ```
+
+   - Now we will checkout our working **Issue** branch from the parent TM repo:
+    
+      ```bash
+      ~/GitRepo/WebstormProjects/tekgirl77/TM
+         $ git checkout Issue_896_POC_5_free_articles 
+         M  code/TM_Website
+         Switched to branch 'Issue_896_POC_5_free_articles'
+      ```
+
+      - Running a *git status* shows us that we need to resync the submodule that is "pinned" to our **Issue** branch since it was just updated on our **Dev** branch:
+
+         ```bash
+         ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git status
+            On branch Issue_896_POC_5_free_articles
+            Changes not staged for commit:
+              (use "git add <file>..." to update what will be committed)
+              (use "git checkout -- <file>..." to discard changes in working directory)
+
+               modified:   code/TM_Website (new commits)
+
+            no changes added to commit (use "git add" and/or "git commit -a")
+         ```
+
+         - Note that when we run our *git submodule update* command here, the submodule is reverted back to the previous commit that was just modified in the **Dev** branch:
+
+            ```bash
+            ~/GitRepo/WebstormProjects/tekgirl77/TM 
+               $ git submodule update
+               Submodule path 'code/TM_Website': checked out '51b344e6faa0b2a4bb2432a988eb78db9b5e8232'
+            ```
+
+            ```bash
+            ~/GitRepo/WebstormProjects/tekgirl77/TM 
+               $ git status
+               On branch Issue_896_POC_5_free_articles
+               nothing to commit, working directory clean
+            ```
+
+            ```bash
+            ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git submodule 
+             4cc3a0c002fad180f86d32ccab22fc74998c675e build/TM_4_0_JSON_Data (remotes/origin/HEAD)
+             c8a6eb8b339d7fb598669700251e8ffb2066c341 build/TM_Gulp (heads/master)
+             1dbfd2bb74a3281595e611e400059724b7f2ba4f code/TM_Angular (heads/master)
+             424fa1a51321ddec1ab3c0df0bc43a7c907b53fe code/TM_Flare (remotes/origin/Dev)
+             c1191396c5e77ee50e9f5732795eabcfed9c26a5 code/TM_GraphDB (4.0.1-7-gc119139)
+             1cd31f45f130a6cdf92f677710d9dd0e1f7cd8a8 code/TM_Jade (remotes/origin/Dev)
+             eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
+             a7a74de7618290f8f9d06ef989f4b22f6f4ecd78 code/TM_Static (remotes/origin/Dev)
+             51b344e6faa0b2a4bb2432a988eb78db9b5e8232 code/TM_Website (remotes/origin/Issue_618_Flare_Wired-14-g51b344e)
+             7104fc7eff7b64a88e23b98fd65fa20cffbd3c9e config/SiteData_TM (remotes/origin/Dev)
+             5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
+             5aa393b2395255ee5fb0c34f2e665e232867964c data/Lib_UNO (remotes/origin/Beta)
+             1ce443c15f63e6b153b51e79170d2df17ceda220 data/Lib_UNO-json (remotes/origin/Beta)
+             2b2a04b9a852a2eda9f868b21503badc4eadfb81 qa/TM_QA (4.0.1-24-g2b2a04b)
+            ```
+
+      - Now we will merge the latest changes from our local **Dev** branch to our local **Issue** branch:
+
+         ```bash
+         ~/GitRepo/WebstormProjects/tekgirl77/TM 
+         $ git merge Dev
+         Updating 733bd65..1253768
+         Fast-forward
+          code/TM_Website | 2 +-
+          1 file changed, 1 insertion(+), 1 deletion(-)
+         ```
+
+         - We see with our *git status* that our updated **Issue** branch now recognizes the submodule has changes from the merge which needs to be synced up with our branch:
+
+            ```bash
+            ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git status
+            On branch Issue_896_POC_5_free_articles
+            Changes not staged for commit:
+              (use "git add <file>..." to update what will be committed)
+              (use "git checkout -- <file>..." to discard changes in working directory)
+
+               modified:   code/TM_Website (new commits)
+
+            no changes added to commit (use "git add" and/or "git commit -a")
+            ```
+
+         - Note that our *git submodule* command now shows the submodule commit which has changes that have been flagged:
+            
+            ```bash
+            ~/GitRepo/WebstormProjects/tekgirl77/TM 
+            $ git submodule 
+                4cc3a0c002fad180f86d32ccab22fc74998c675e build/TM_4_0_JSON_Data (remotes/origin/HEAD)
+                c8a6eb8b339d7fb598669700251e8ffb2066c341 build/TM_Gulp (heads/master)
+                1dbfd2bb74a3281595e611e400059724b7f2ba4f code/TM_Angular (heads/master)
+                424fa1a51321ddec1ab3c0df0bc43a7c907b53fe code/TM_Flare (remotes/origin/Dev)
+                c1191396c5e77ee50e9f5732795eabcfed9c26a5 code/TM_GraphDB (4.0.1-7-gc119139)
+                1cd31f45f130a6cdf92f677710d9dd0e1f7cd8a8 code/TM_Jade (remotes/origin/Dev)
+                eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
+                a7a74de7618290f8f9d06ef989f4b22f6f4ecd78 code/TM_Static (remotes/origin/Dev)
+               +51b344e6faa0b2a4bb2432a988eb78db9b5e8232 code/TM_Website (remotes/origin/Issue_618_Flare_Wired-14-g51b344e)
+                7104fc7eff7b64a88e23b98fd65fa20cffbd3c9e config/SiteData_TM (remotes/origin/Dev)
+                5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
+                5aa393b2395255ee5fb0c34f2e665e232867964c data/Lib_UNO (remotes/origin/Beta)
+                1ce443c15f63e6b153b51e79170d2df17ceda220 data/Lib_UNO-json (remotes/origin/Beta)
+                2b2a04b9a852a2eda9f868b21503badc4eadfb81 qa/TM_QA (4.0.1-24-g2b2a04b)
+            ```
+
+         - Let's run our *git submodule update* command to sync our **Issue** branch up with the submodule changes:
+
+            ```bash
+            ~/GitRepo/WebstormProjects/tekgirl77/TM 
+               $ git submodule update
+               Submodule path 'code/TM_Website': checked out 'fae1baa799b1c4626d28dc0a1159e769de3cae95'
+             ```
+
+         - Now our **Issue** branch is up-to-date with changes made to the parent **Dev** branch.
+
+            ```bash
+            ~/GitRepo/WebstormProjects/tekgirl77/TM 
+               $ git status
+               On branch Issue_896_POC_5_free_articles
+               nothing to commit, working directory clean
+            ```
+
+         - And the *git submodule* command now shows our submodules synced up and "pinned" to the same commits as we see on the **Dev** branch:
+
+            ```bash
+            ~/GitRepo/WebstormProjects/tekgirl77/TM 
+               $ git submodule 
+                4cc3a0c002fad180f86d32ccab22fc74998c675e build/TM_4_0_JSON_Data (remotes/origin/HEAD)
+                c8a6eb8b339d7fb598669700251e8ffb2066c341 build/TM_Gulp (heads/master)
+                1dbfd2bb74a3281595e611e400059724b7f2ba4f code/TM_Angular (heads/master)
+                424fa1a51321ddec1ab3c0df0bc43a7c907b53fe code/TM_Flare (remotes/origin/Dev)
+                c1191396c5e77ee50e9f5732795eabcfed9c26a5 code/TM_GraphDB (4.0.1-7-gc119139)
+                1cd31f45f130a6cdf92f677710d9dd0e1f7cd8a8 code/TM_Jade (remotes/origin/Dev)
+                eb5d7e361ac72cdaee514c3e49922e9d29a1b13d code/TM_Shared (heads/master)
+                a7a74de7618290f8f9d06ef989f4b22f6f4ecd78 code/TM_Static (remotes/origin/Dev)
+                fae1baa799b1c4626d28dc0a1159e769de3cae95 code/TM_Website (remotes/origin/Dev)
+                7104fc7eff7b64a88e23b98fd65fa20cffbd3c9e config/SiteData_TM (remotes/origin/Dev)
+                5286dbd12f0e6118db3946980d2fae8056343b56 data/Lib_Docs-json (heads/master)
+                5aa393b2395255ee5fb0c34f2e665e232867964c data/Lib_UNO (remotes/origin/Beta)
+                1ce443c15f63e6b153b51e79170d2df17ceda220 data/Lib_UNO-json (remotes/origin/Beta)
+                2b2a04b9a852a2eda9f868b21503badc4eadfb81 qa/TM_QA (4.0.1-24-g2b2a04b)
+            ```
 
 ### Process Diagrams
 
