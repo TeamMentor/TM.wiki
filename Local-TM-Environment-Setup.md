@@ -869,7 +869,7 @@
          Switched to branch 'Issue_896_POC_5_free_articles'
       ```
 
-      - Running a *git status* shows us that we need to resync the submodule that is "pinned" to our **Issue** branch since it was just updated on our **Dev** branch:
+      - We notice when checking the branch out above that the **code/TM_Website** submodule has been modified from the commit "pinned" to this **Issue** branch.  Running a *git status* also shows us that we need to resync this submodule with our **Issue** branch, since it was just updated on the **Dev** branch:
 
          ```bash
          ~/GitRepo/WebstormProjects/tekgirl77/TM 
@@ -884,7 +884,7 @@
             no changes added to commit (use "git add" and/or "git commit -a")
          ```
 
-         - Note that when we run our *git submodule update* command here, the submodule is reverted back to the previous commit that was just modified in the **Dev** branch:
+         - Note that when we run our *git submodule update* command here, the submodule is reverted back to the previous commit that was just modified in the **Dev** branch.  This is the commit still "pinned" to our **Issue** branch since we have not merged any changes from **Dev** yet:
 
             ```bash
             ~/GitRepo/WebstormProjects/tekgirl77/TM 
